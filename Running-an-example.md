@@ -47,3 +47,5 @@ from $SPARK_HOME
 * connector elastic search: /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
 * connector kafka: /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
 * python code:  [[detection-with-elastic.py|https://github.com/tinchoa/catraca/blob/master/processing-module/detection-with-elastic.py]] 
+
+to visualize the data access the [Kibana Dashboard](http://10.240.180.30:5601/app/kibana#/dashboard/a6857100-81bb-11e7-a3a3-83f0daea6dc2?_g=(refreshInterval%3A('%24%24hashKey'%3A'object%3A1709'%2Cdisplay%3A'1%20minute'%2Cpause%3A!f%2Csection%3A2%2Cvalue%3A60000)%2Ctime%3A(from%3A'2017-08-16T06%3A07%3A13.829Z'%2Cinterval%3A'1m'%2Cmode%3Aabsolute%2Ctimezone%3AEurope%2FBerlin%2Cto%3A'2017-08-16T10%3A49%3A28.856Z')))
