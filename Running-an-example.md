@@ -29,5 +29,6 @@ The results will be displayed on the screen:
 In addition, results are stored in hdfs as following:
 >hdfs://master:9000/user/app/Results_<inputfile>
 
-that can be retrieved
+that can be retrieved:
+
 `hdfs dfs -getmerge hdfs://master:9000/user/app/Results_<inputfile> /tmp/Results.txt`
