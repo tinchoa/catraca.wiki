@@ -14,6 +14,6 @@ from $SPARK_HOME
 
 This example could be also executed in pyspark shell
 
-` pyspark --master spark://master:7077 ``
+` pyspark --master spark://master:7077 `
 
 in this interactive shell, we need to copy and paste the code, we suggest the use of `%cpaste` to paste without any indentation.
