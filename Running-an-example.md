@@ -26,4 +26,8 @@ The results will be displayed on the screen:
 > Recall = 0.990038032436
 > F1 Score = 0.990038032436
 
-hdfs://master:9000/user/app/Results_
+In addition, results are stored in hdfs as following:
+>hdfs://master:9000/user/app/Results_<inputfile>
+
+that can be retrieved
+`hdfs dfs -getmerge hdfs://master:9000/user/app/Results_<inputfile> /tmp/Results.txt`
