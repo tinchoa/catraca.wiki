@@ -43,7 +43,8 @@ from $SPARK_HOME
 
 `spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka cluster> <kafka topic> `
 
-* <package elasticSearch> TargetHolding:pyspark-elastic:0.4.2
+`* <package elasticSearch> TargetHolding:pyspark-elastic:0.4.2
 * <connector elastic search> /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
 * <connector kafka> /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
-* <python code> /tmp/new.py
+* <python code>  [[my internal link|https://github.com/tinchoa/catraca/blob/master/processing-module/detection-with-elastic.py]] 
+`
