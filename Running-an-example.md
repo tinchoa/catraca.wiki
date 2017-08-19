@@ -32,3 +32,18 @@ In addition, results are stored in hdfs as following:
 that can be retrieved:
 
 `hdfs dfs -getmerge hdfs://master:9000/user/app/Results_<inputfile> /tmp/Results.txt`
+
+# Online classification + Visualization
+
+connect Spark Master:
+
+`ssh -i cloud-martin.pem ubuntu@10.10.10.6`
+
+from $SPARK_HOME 
+
+`spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka cluster> <kafka topic> `
+
+> * <package elasticSearch> TargetHolding:pyspark-elastic:0.4.2
+* <connector elastic search> /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
+* <connector kafka> /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
+* <python code> /tmp/new.py
