@@ -31,7 +31,7 @@ To access via ssh protocol:
 * elastic01: 10.10.10.15
 * kibana01: 10.10.10.10
 
-# Instalation
+# Installation
 
 In order to install:
 * Apache Kafka, please follow this tutorial [Kafka Installation ](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
