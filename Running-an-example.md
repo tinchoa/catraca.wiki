@@ -58,3 +58,8 @@ from $SPARK_HOME
 * kafka topic: spark
 
 to visualize the data access the [Kibana Dashboard](http://10.240.180.30:5601/app/kibana#/dashboard/a6857100-81bb-11e7-a3a3-83f0daea6dc2?_g=(refreshInterval%3A('%24%24hashKey'%3A'object%3A1709'%2Cdisplay%3A'1%20minute'%2Cpause%3A!f%2Csection%3A2%2Cvalue%3A60000)%2Ctime%3A(from%3A'2017-08-16T06%3A07%3A13.829Z'%2Cinterval%3A'1m'%2Cmode%3Aabsolute%2Ctimezone%3AEurope%2FBerlin%2Cto%3A'2017-08-16T10%3A49%3A28.856Z')))
+
+to consume logs from and IDS (Suricata) run:
+`/usr/share/logstash/bin/logstash -f /etc/logstash/kafka.conf`
+
+ [[kafka.conf|https://github.com/tinchoa/catraca/blob/master/capture-module/logstash/kafka.conf]], this will automatically read the folder defined in the path and produce messages for kafka
