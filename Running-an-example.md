@@ -14,6 +14,16 @@ from $SPARK_HOME
 
 This example could be also executed in pyspark shell
 
-` pyspark --master spark://master:7077 `
+`pyspark --master spark://master:7077 `
 
 in this interactive shell, we need to copy and paste the code, we suggest the use of `%cpaste` to paste without any indentation.
+
+The results will be displayed on the screen:
+> Summary Stats
+> Acuracy = 0.990038032436
+> Test Error = 0.00996196756424
+> Precision = 0.990038032436
+> Recall = 0.990038032436
+> F1 Score = 0.990038032436
+
+hdfs://master:9000/user/app/Results_
