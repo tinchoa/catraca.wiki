@@ -37,7 +37,7 @@ that can be retrieved:
 
 in the virtual machine we would like to capture the packets execute:
 
-`python [[read_network.py|https://github.com/tinchoa/catraca/blob/master/capture-module/read_network.py] <topic> <kafka-server> `
+`python read_network.py <kafka topic> <kafka-server> `
 
 * kafka server: 10.10.10.3
 * kafka topic: spark
