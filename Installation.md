@@ -176,6 +176,7 @@ Now, publish a sample messages to Apache Kafka topic called testing by using the
 After running above command, enter some messages like "CATRACA topic working!!" press enter, then enter another message like "Where are you?"
 
 Now, use consumer command to check for messages on Apache Kafka Topic called testing by running the following command:
+
 ##Terminal consumer
 
     sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
