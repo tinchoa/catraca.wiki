@@ -1,4 +1,4 @@
-# Basic installing
+# Basic installing (for ALL servers)
 
 The installation process was done in an Ubuntu server 16.04 amd64:
 
@@ -6,7 +6,9 @@ The installation process was done in an Ubuntu server 16.04 amd64:
 ##  Add Public Key Authentication
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
 
-`ssh-keygen`
+`apt-get install openssh-server`
+
+`ssh-keygen -t rsa -P ""`
 
 Assuming your local user is called "localuser", you will see output that looks like the following:
 
@@ -21,7 +23,7 @@ Note: If you leave the passphrase blank, you will be able to use the private key
 
 This generates a private key, id_rsa, and a public key, id_rsa.pub, in the .ssh directory of the localuser's home directory. 
 
-`cat ~/.ssh/id_rsa.pub`
+`cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
 
 Copy the public key that appears in the screen, and copy it to your clipboard.
 
@@ -30,7 +32,8 @@ To enable the use of SSH key to authenticate as the new remote user, you must ad
 
 On the server, as the root user, enter the following command to switch to the new user (substitute your own user name):
 
-su - demo
+    su - demo
+
 Now you will be in your new user's home directory.
 
 Create a new directory called .ssh and restrict its permissions with the following commands:
@@ -55,7 +58,7 @@ Type this command once to return to the root user:
 
 restart SSH:
 
-   service ssh restart
+`   service ssh restart`
 
 ## JAVA
 Before installing each software is mandatory to install JAVA:
@@ -90,10 +93,100 @@ You should see the output something like this:
     Java HotSpot(TM) 64-Bit Server VM (build 25.66-b17, mixed mode)
 
 
+# Kafka Servers
+
+## Install ZooKeeper
+Before installing Apache Kafka, you will need to have zookeeper available and running. ZooKeeper is an open source service for maintaining configuration information, providing distributed synchronization, naming and providing group services.
+
+By default ZooKeeper package is available in Ubuntu's default repository, you can install it by running the following command:
+
+`sudo apt-get install zookeeperd`
+
+Once installation is finished, it will be started as a daemon automatically. By default ZooKeeper will run on port 2181.
+
+You can test it by running the following command:
+
+`netstat -ant | grep :2181`
+
+If everything's fine, you should see the following Output:
+
+`tcp6       0      0 :::2181                 :::*                    LISTEN`
+
+# Apache Kafka
+
 In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal pipeline for data. Kafka is a distributed messaging system, originally developed at LinkedIn.
 
-``
+Download Apache Kafka packet:
 
+`wget http://mirror.fibergrid.in/apache/kafka/0.10.0.1/kafka_2.10-0.10.0.1.tgz`
+
+Next, create a directory for Kafka installation:
+
+    sudo mkdir /opt/Kafka
+    cd /opt/Kafka
+
+Extract the downloaded archive using tar command in /opt/Kafka:
+
+    sudo tar -xvf kafka_2.10-0.10.0.1.tgz -C /opt/Kafka/
+
+The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.10-0.10.0.1/bin/ directory.
+
+`    sudo  /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
+
+You should see the following output, if the server has started successfully:
+
+    [2017-07-22 21:43:48,279] WARN No meta.properties file under dir /tmp/kafka-logs/meta.properties 
+    (kafka.server.BrokerMetadataCheckpoint)
+    [2017-07-22 21:43:48,516] INFO Kafka version : 0.10.0.1 (org.apache.kafka.common.utils.AppInfoParser)
+    [2017-07-22 21:43:48,525] INFO Kafka commitId : a7a17cdec9eaa6c5 (org.apache.kafka.common.utils.AppInfoParser)
+    [2017-07-22 21:43:48,527] INFO [Kafka Server 0], started (kafka.server.KafkaServer)
+    [2017-07-22 21:43:48,555] INFO New leader is 0 (kafka.server.ZookeeperLeaderElector$LeaderChangeListener)
+
+You can use nohup with script to start the Kafka server as a background process:
+
+    sudo nohup /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties /tmp/kafka.log 2>&1 &
+
+You now have a Kafka server running and listening on port 9092.
+
+Testing Kafka Server
+Now, it is time to verify the Kafka server is operating correctly.
+
+## Create a simple topic
+
+To test Kafka, create a sample topic with name "testing" in Apache Kafka using the following command:
+
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
+
+You should see the following output:
+
+   Created topic "testing".
+
+Now, ask Zookeeper to list available topics on Apache Kafka by running the following command:
+
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --list --zookeeper localhost:2181
+
+You should see the following output:
+
+    testing
+
+Now, publish a sample messages to Apache Kafka topic called testing by using the following producer command:
+
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic testing
+
+After running above command, enter some messages like "CATRACA topic working!!" press enter, then enter another message like "Where are you?"
+
+Now, use consumer command to check for messages on Apache Kafka Topic called testing by running the following command:
+##Terminal consumer
+
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
+
+You should see the following output:
+
+    CATRACA topic working!!
+    Where are you?
+
+``
+#########################"
 In order to install:
 * Apache Kafka, please follow this tutorial [Kafka Installation ](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
 
