@@ -35,7 +35,7 @@ that can be retrieved:
 
 `hdfs dfs -getmerge hdfs://master:9000/user/app/Results_<inputfile> /tmp/Results.txt`
 
-# Online classification + Visualization
+# Online Classification + Visualization
 
 in the virtual machine, we would like to capture the packets execute:
 
