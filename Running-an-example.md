@@ -50,6 +50,7 @@ from $SPARK_HOME
 
 `spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka server> <kafka topic> `
 
+https://github.com/tinchoa/catraca/blob/master/images/experimentos.eps
 * package elasticSearch: TargetHolding:pyspark-elastic:0.4.2
 * connector elastic search: /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
 * connector kafka: /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
@@ -61,5 +62,7 @@ to visualize the data access the [Kibana Dashboard](http://10.240.180.30:5601/ap
 
 to consume logs from and IDS (Suricata) run:
 `/usr/share/logstash/bin/logstash -f /etc/logstash/kafka.conf`
+
+![dashboard example](https://github.com/tinchoa/catraca/blob/master/images/experimentos.eps)
 
  [[kafka.conf|https://github.com/tinchoa/catraca/blob/master/capture-module/logstash/kafka.conf]], this will automatically read the folder defined in the path and produce messages for kafka
