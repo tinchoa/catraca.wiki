@@ -206,7 +206,7 @@ You should see the following output:
 
 # Spark Servers
 
-This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup, as it is explained in the [topology section|https://github.com/tinchoa/catraca/wiki/Topology]]. The following commands must be executed in ALL nodes of the hadoop/spark cluster. To run the commands on several nodes we recommend the use of [terminator](http://www.linuxandubuntu.com/home/terminator-a-linux-terminal-emulator-with-multiple-terminals-in-one-window)
+This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup, as it is explained in the [topology](https://github.com/tinchoa/catraca/wiki/Topology) section. The following commands must be executed in ALL nodes of the hadoop/spark cluster. To run the commands on several nodes we recommend the use of [terminator](http://www.linuxandubuntu.com/home/terminator-a-linux-terminal-emulator-with-multiple-terminals-in-one-window)
 
 ## Hadoop
 In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing storing with the Hadoop Distributed File System (HDFS).
@@ -224,10 +224,7 @@ wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.
     ## Move hadoop-2.7.4 to hadoop folder
     sudo mv hadoop-2.7.4 /opt/hadoop 
 
-    ## Create Hadoop temp directories for Namenode and Datanode
-    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/namenode
-    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
-
+  
 
 User profile : Update $HOME/.bashcr
     ## User profile : Update $HOME/.bashrc
@@ -272,7 +269,7 @@ Configuration file : hdfs-site.xml
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hdfs-site.xml
 
-   ## Paste these lines into <configuration> tag
+    ## Paste these lines into <configuration> tag
     <property>
           <name>dfs.replication</name>
           <value>3</value>
