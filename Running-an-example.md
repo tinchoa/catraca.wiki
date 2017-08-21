@@ -63,6 +63,6 @@ to visualize the data access the [Kibana Dashboard](http://10.240.180.30:5601/ap
 to consume logs from and IDS (Suricata) run:
 `/usr/share/logstash/bin/logstash -f /etc/logstash/kafka.conf`
 
-![dashboard example](https://github.com/tinchoa/catraca/blob/master/images/experimentos.eps)
+![dashboard example](https://github.com/tinchoa/catraca/blob/master/images/screen.png)
 
  [[kafka.conf|https://github.com/tinchoa/catraca/blob/master/capture-module/logstash/kafka.conf]], this will automatically read the folder defined in the path and produce messages for kafka
