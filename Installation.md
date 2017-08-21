@@ -2,6 +2,22 @@
 
 The installation process was done in an Ubuntu server 16.04 amd64:
 
+for all nodes we suggest to edit the 
+
+`nano /etc/hosts`
+
+and modify the file as following:
+ 
+    127.0.0.1 localhost
+    10.10.10.6 master
+    10.10.10.9 slave01
+    10.10.10.13 slave02
+    10.10.10.11 slave03
+    10.10.10.7 kafka01
+    10.10.10.3 kafka02
+    10.10.10.15 elastic1   
+    10.10.10.10 kibana
+
 
 ##  Add Public Key Authentication
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
@@ -118,7 +134,7 @@ In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal
 
 Download Apache Kafka packet:
 
-`wget http://mirror.fibergrid.in/apache/kafka/0.10.0.1/kafka_2.10-0.10.0.1.tgz`
+`wget http://apache-mirror.rbc.ru/pub/apache/kafka/0.10.1.0/kafka-0.10.1.0-src.tgz`
 
 Next, create a directory for Kafka installation:
 
@@ -186,7 +202,35 @@ You should see the following output:
     CATRACA topic working!!
     Where are you?
 
-``
+[Source](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
+
+# Spark Servers
+
+This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup.
+
+## Hadoop
+In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing storing with the Hadoop Distributed File System (HDFS).
+
+First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
+
+wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4-src.tar.gz
+
+  ## Locate to hadoop installation parent dir
+  hduser@localhost:~$ cd /opt/ 
+
+   ## Extract Hadoop source
+   sudo tar -xzvf hadoop-2.7.4-src.tar.gz
+
+   ## Move hadoop-2.7.4 to hadoop folder
+   sudo mv hadoop-2.7.4 /opt/hadoop 
+
+   ## Create Hadoop temp directories for Namenode and Datanode
+   sudo mkdir -p /usr/local/hadoop_tmp/hdfs/namenode
+   sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
+
+
+
+
 #########################"
 In order to install:
 * Apache Kafka, please follow this tutorial [Kafka Installation ](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
