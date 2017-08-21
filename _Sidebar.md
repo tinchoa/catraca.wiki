@@ -12,5 +12,11 @@
    * [Spark Servers](https://github.com/tinchoa/catraca/wiki/Installation#spark-servers)
         * [Install Hadoop](https://github.com/tinchoa/catraca/wiki/Installation#hadoop)
         * [Install Spark](https://github.com/tinchoa/catraca/wiki/Installation#spark)
-    
+   * [ElastickStack](https://github.com/tinchoa/catraca/wiki/Installation#elasticstack)
+        * [Install ElasticSearch](https://github.com/tinchoa/catraca/wiki/Installation#elasticsearch)
+        * [Install Kibana](https://github.com/tinchoa/catraca/wiki/Installation#kibana)
+        * [Install Logstash](https://github.com/tinchoa/catraca/wiki/Installation#logstash)
+
+
+
 * [Running an example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
