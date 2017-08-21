@@ -22,7 +22,7 @@ and modify the file as following:
 ##  Add Public Key Authentication
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
 
-`apt-get install openssh-server`
+`sudo apt-get install openssh-server openssh-client`
 
 `ssh-keygen -t rsa -P ""`
 
@@ -207,13 +207,16 @@ In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing st
 
 First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
 
-wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4-src.tar.gz
+    wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4-src.tar.gz
+
+
 
     ## Locate to hadoop installation parent dir
     user@localhost:~$ cd /opt/ 
+    mkdir /opt/hadoop
 
     ## Extract Hadoop source
-    sudo tar -xzvf hadoop-2.7.4-src.tar.gz
+    sudo tar -xzvf hadoop-2.7.4-src.tar.gz -C /opt/hadoop
 
     ## Move hadoop-2.7.4 to hadoop folder
     sudo mv hadoop-2.7.4 /opt/hadoop 
@@ -383,6 +386,53 @@ Ports:
 * For ResourceManager – http://master:8088
 
 [Source](http://pingax.com/install-apache-hadoop-ubuntu-cluster-setup/)
+
+#Spark 
+
+Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyse and classify the data and then to visualize it in the Visualization layer.
+
+install scada
+
+`sudo apt-get install scala`
+
+download spark
+
+`wget https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz`
+
+    mkdir /opt/spark
+
+`tar xzf spark-2.0.0-bin-hadoop2.6.tgz -C /opt/spark` 
+
+Now edit .bashrc file located in user’s home directory and add following environment variables:
+
+    nano ~/.bashrc 
+    export SPARK_HOME=/opt/spark/
+    export PATH=$PATH:$SPARK_HOME/bin
+    source ~/.bashrc 
+ 
+Now edit configuration file spark-env.sh (in $SPARK_HOME/conf/) and set following parameters:
+
+    cp spark-env.sh.template spark-env.sh
+    nano $SPARK_HOME/conf/spark-env.sh
+    export JAVA_HOME=<path-of-Java-installation> (eg: /usr/lib/jvm/java-7-oracle/)
+    export SPARK_WORKER_CORES=8
+
+Create configuration file slaves (in $SPARK_HOME/conf/) and add following entries:
+    
+    nano /$SPARK_HOME/conf/slaves
+    slave01
+    slave02
+    slave03
+
+on the master node start the cluster:
+    /opt/spark/sbin/start-all.sh
+ 
+Ports:
+
+* http://master:8080/
+* http://MASTER-IP:4040/
+
+[Source](https://markobigdata.com/2016/08/01/apache-spark-2-0-0-installation-and-configuration/)
 
 #########################"
 In order to install:
