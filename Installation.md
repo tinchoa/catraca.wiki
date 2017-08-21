@@ -369,6 +369,7 @@ Start MapReduce daemons:
     user@localhost:/opt/hadoop$ start-yarn.sh
 
 Verify Hadoop daemons:
+
     #master
     user@master: jps
     3344 JpS
