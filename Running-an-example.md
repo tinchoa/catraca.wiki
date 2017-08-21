@@ -2,7 +2,7 @@
 
 connect Spark Master:
 
-`ssh -i cloud-martin.pem ubuntu@10.10.10.6`
+`ssh -i cloud.pem ubuntu@10.10.10.6`
 
 upload the dataset to hdfs:
 
@@ -20,7 +20,7 @@ in this interactive shell, we need to copy and paste the code, we suggest the us
 
 The results will be displayed on the screen:
 > Summary Stats
-> Acuracy = 0.990038032436
+> Accuracy = 0.990038032436
 > Test Error = 0.00996196756424
 > Precision = 0.990038032436
 > Recall = 0.990038032436
@@ -35,7 +35,7 @@ that can be retrieved:
 
 # Online classification + Visualization
 
-in the virtual machine we would like to capture the packets execute:
+in the virtual machine, we would like to capture the packets execute:
 
 `python read_network.py <kafka topic> <kafka-server> `
 
