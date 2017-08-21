@@ -2,7 +2,7 @@
 
 The installation process was done in an Ubuntu server 16.04 amd64:
 
-for all nodes we suggest to edit the 
+for all nodes, we suggest to edit the 
 
 `nano /etc/hosts`
 
@@ -108,11 +108,11 @@ You should see the output something like this:
 ## Install ZooKeeper
 Before installing Apache Kafka, you will need to have zookeeper available and running. ZooKeeper is an open source service for maintaining configuration information, providing distributed synchronization, naming and providing group services.
 
-By default ZooKeeper package is available in Ubuntu's default repository, you can install it by running the following command:
+By default, ZooKeeper package is available in Ubuntu's default repository, you can install it by running the following command:
 
 `sudo apt-get install zookeeperd`
 
-Once installation is finished, it will be started as a daemon automatically. By default ZooKeeper will run on port 2181.
+Once installation is finished, it will be started as a daemon automatically. By default, ZooKeeper will run on port 2181.
 
 You can test it by running the following command:
 
@@ -505,7 +505,7 @@ The final step is to install Logstash using the package manager from the Elastic
     sudo apt install logstash
 
 
-[Source](https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elk-stack-on-ubuntu-14-04
+[Source](https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elk-stack-on-ubuntu-14-04)
       
 
 
