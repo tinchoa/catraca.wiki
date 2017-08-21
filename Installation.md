@@ -434,6 +434,82 @@ Ports:
 
 [Source](https://markobigdata.com/2016/08/01/apache-spark-2-0-0-installation-and-configuration/)
 
+
+# ElasticStack
+
+In CATRACA, we use the elasticstack software Logstash, ElasticSearch, and Kibana.  Logstash is used to collect and parse logs from application or IDS and send them to kafka. The output of the processing layer is sent to the elasticsearch which provides a fast search and store service. Elasticsearch communicates through queries with the user interface that runs in the Kibana environment in which it can represent the results to be viewed by the user.
+
+## ElasticSearch
+
+We will install Elasticsearch using the package manager from the Elastic repository.
+
+    wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+    echo "deb https://artifacts.elastic.co/packages/5.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-5.x.list
+    sudo apt update
+    sudo apt install elasticsearch
+
+Once the installation is completed, open the elasticsearch.yml file and restrict the remote access to the Elasticsearch instance:
+
+   sudo nano /etc/elasticsearch/elasticsearch.yml
+   cluster.name: spark
+   network.host: 0.0.0.0
+   http.port: 9200
+
+
+Start the Elasticsearch service and set it to automatically start on boot:
+
+    sudo systemctl restart elasticsearch
+    sudo systemctl enable elasticsearch
+    sudo update-rc.d elasticsearch defaults 95 10
+
+## Kibana
+
+Same as Elasticsearch, we will install Kibana using the package manager from the Elastic repository.
+
+    sudo apt install kibana
+
+Once the installation is completed, open the kibana.yml file and restrict the remote access to the Kibana instance:
+
+    sudo nano /etc/kibana/kibana.yml
+    server.host: 0.0.0.0
+
+Start the Elasticsearch service and set it to start automatically on boot:
+
+    sudo systemctl restart kibana
+    sudo systemctl enable kibana
+    sudo update-rc.d kibana defaults 96 9
+
+open kibana on localhost on port 5601
+and click over the devtool section: ![](https://github.com/tinchoa/catraca/blob/master/images/devtool.png)
+
+create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
+
+the output should be like:
+  {
+  "acknowledged": true,
+  "shards_acknowledged": true
+  } 
+
+
+
+
+
+##  Logstash
+
+The final step is to install Logstash using the package manager from the Elastic repository.
+
+    sudo apt install logstash
+
+
+
+      
+
+
+
+
+## Logstash
+
+
 #########################"
 In order to install:
 * Apache Kafka, please follow this tutorial [Kafka Installation ](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
