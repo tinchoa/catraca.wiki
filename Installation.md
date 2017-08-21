@@ -206,7 +206,7 @@ You should see the following output:
 
 # Spark Servers
 
-This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup.
+This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup, as it is explained in the [topology section|https://github.com/tinchoa/catraca/wiki/Topology]]. The following commands must be executed in ALL nodes of the hadoop/spark cluster. To run the commands on several nodes we recommend the use of [terminator](http://www.linuxandubuntu.com/home/terminator-a-linux-terminal-emulator-with-multiple-terminals-in-one-window)
 
 ## Hadoop
 In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing storing with the Hadoop Distributed File System (HDFS).
@@ -215,21 +215,180 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
 
 wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4-src.tar.gz
 
-  ## Locate to hadoop installation parent dir
-  hduser@localhost:~$ cd /opt/ 
+    ## Locate to hadoop installation parent dir
+    user@localhost:~$ cd /opt/ 
 
-   ## Extract Hadoop source
-   sudo tar -xzvf hadoop-2.7.4-src.tar.gz
+    ## Extract Hadoop source
+    sudo tar -xzvf hadoop-2.7.4-src.tar.gz
 
-   ## Move hadoop-2.7.4 to hadoop folder
-   sudo mv hadoop-2.7.4 /opt/hadoop 
+    ## Move hadoop-2.7.4 to hadoop folder
+    sudo mv hadoop-2.7.4 /opt/hadoop 
 
-   ## Create Hadoop temp directories for Namenode and Datanode
-   sudo mkdir -p /usr/local/hadoop_tmp/hdfs/namenode
-   sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
+    ## Create Hadoop temp directories for Namenode and Datanode
+    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/namenode
+    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
 
 
+User profile : Update $HOME/.bashcr
+    ## User profile : Update $HOME/.bashrc
+    user@localhost:~$ sudo gedit .bashrc
 
+    ## Update user configuration file by appending the 
+    ## following environment variables at the end of this file.
+
+    # -- HADOOP ENVIRONMENT VARIABLES START -- #
+    export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+    export HADOOP_HOME=/opt/hadoop
+    export PATH=$PATH:$HADOOP_HOME/bin
+    export PATH=$PATH:$HADOOP_HOME/sbin
+    export HADOOP_MAPRED_HOME=$HADOOP_HOME
+    export HADOOP_COMMON_HOME=$HADOOP_HOME
+    export HADOOP_HDFS_HOME=$HADOOP_HOME
+    export YARN_HOME=$HADOOP_HOME
+    export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+    export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
+    # -- HADOOP ENVIRONMENT VARIABLES END -- #
+
+Configuration file : hadoop-env.sh
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo gedit hadoop-env.sh
+
+    ## Update JAVA_HOME variable,
+    JAVA_HOME=/usr/lib/jvm/java-8-oracle
+    Configuration file : core-site.xml
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano core-site.xml
+
+    ## Paste these lines into <configuration> tag
+    <property>
+    <name>fs.default.name</name>
+    <value>hdfs://master:9000</value>
+    </property>
+
+Configuration file : hdfs-site.xml
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hdfs-site.xml
+
+   ## Paste these lines into <configuration> tag
+    <property>
+          <name>dfs.replication</name>
+          <value>3</value>
+    </property>
+    <property>
+          <name>dfs.namenode.name.dir</name>
+          <value>file:/opt/hadoop_tmp/hdfs/namenode</value>
+     </property>
+     <property>
+          <name>dfs.datanode.data.dir</name>
+          <value>file:/opt/hadoop_tmp/hdfs/datanode</value>
+     </property>
+
+Configuration file : yarn-site.xml
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano yarn-site.xml
+
+    ## Paste/Update these lines into <configuration> tag
+    <property>
+        <name>yarn.resourcemanager.resource-tracker.address</name>
+	<value>master:8025</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.scheduler.address</name>
+        <value>master:8035</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.address</name>
+        <value>master:8050</value>
+    </property>
+
+Configuration file : mapred-site.xml
+
+    ## Copy template of mapred-site.xml.template file
+    cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano mapred-site.xml
+
+    ## Paste these lines into <configuration> tag
+   <property>
+        <name>mapreduce.job.tracker</name>
+        <value>master:5431</value>
+   </property>
+   <property>
+        <name>mapred.framework.name</name>
+        <value>yarn</value>
+   </property>
+
+
+Update masters
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano masters
+
+    ## Add name of master nodes
+    master
+
+Update slaves
+
+Update the directory of slave nodes of Hadoop cluster
+
+    ## To edit file, fire the below given command
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano slaves
+
+    ## Add name of slave nodes
+    slave01
+    slave02
+    slave03
+
+APPLY ONLY IN THE MASTER NODE
+
+    sudo mkdir -p /opt/hadoop_tmp/
+    sudo mkdir -p /opt/hadoop_tmp/hdfs/namenode
+
+APPLY ONLY IN THE SLAVES NODES
+
+    sudo mkdir -p /usr/local/hadoop_tmp/
+    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
+
+For All nodes
+
+Format Namenode
+  
+  user@localhost:hdfs namenode -format
+
+Execute the hadoop cluster (Run on the master):
+
+Start hdfs daemons
+
+    user@localhost:/opt/hadoop$ start-dfs.sh
+
+Start MapReduce daemons:
+
+    user@localhost:/opt/hadoop$ start-yarn.sh
+
+Verify Hadoop daemons:
+   #master
+   user@master: jps
+   3344 JpS
+   2233 SecondaryNameNode
+   2908 ResourceManager
+   2544 NameNode
+
+   #slave
+   user@slave: jps
+   3344 JpS
+   2233 NodeManager
+   2544 DataNode
+
+Ports:
+For NameNode – http://master:50070
+For ResourceManager – http://master:8088
+
+[Source](http://pingax.com/install-apache-hadoop-ubuntu-cluster-setup/)
 
 #########################"
 In order to install:
