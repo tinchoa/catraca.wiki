@@ -387,7 +387,7 @@ Ports:
 
 [Source](http://pingax.com/install-apache-hadoop-ubuntu-cluster-setup/)
 
-#Spark 
+# Spark 
 
 Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyse and classify the data and then to visualize it in the Visualization layer.
 
