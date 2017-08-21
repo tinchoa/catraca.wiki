@@ -483,7 +483,7 @@ open kibana on localhost on port 5601
 and click over the devtool section: ![]()
 
 
-  <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="50%" width="50%"  >
+  <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="20%" width="20%"  >
 
 
 create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
