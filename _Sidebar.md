@@ -9,4 +9,8 @@
     * [Kafka Servers](https://github.com/tinchoa/catraca/wiki/Installation#kafka-servers)
         * [Install Zookeeper](https://github.com/tinchoa/catraca/wiki/Installation#install-zookeeper)
         * [Install Kafka](https://github.com/tinchoa/catraca/wiki/Installation#apache-kafka)
+   * [Spark Servers](https://github.com/tinchoa/catraca/wiki/Installation#spark-servers)
+        * [Install Hadoop](https://github.com/tinchoa/catraca/wiki/Installation#hadoop)
+        * [Install Spark](https://github.com/tinchoa/catraca/wiki/Installation#spark)
+    
 * [Running an example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
