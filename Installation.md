@@ -46,12 +46,6 @@ Copy the public key that appears in the screen, and copy it to your clipboard.
 Add Public Key to New Remote User
 To enable the use of SSH key to authenticate as the new remote user, you must add the public key to a special file in the user's home directory.
 
-On the server, as the root user, enter the following command to switch to the new user (substitute your own user name):
-
-    su - demo
-
-Now you will be in your new user's home directory.
-
 Create a new directory called .ssh and restrict its permissions with the following commands:
     mkdir .ssh
     chmod 700 .ssh
