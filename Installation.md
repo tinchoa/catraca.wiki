@@ -489,10 +489,10 @@ and click over the devtool section: ![]()
 create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
 
 the output should be like:
-  {
-  "acknowledged": true,
-  "shards_acknowledged": true
-  } 
+    {
+    "acknowledged": true,
+    "shards_acknowledged": true
+    } 
 
 
 
