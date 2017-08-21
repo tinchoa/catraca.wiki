@@ -227,6 +227,7 @@ wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.
   
 
 User profile : Update $HOME/.bashcr
+
     ## User profile : Update $HOME/.bashrc
     user@localhost:~$ sudo gedit .bashrc
 
@@ -354,8 +355,8 @@ APPLY ONLY IN THE SLAVES NODES
 For All nodes
 
 Format Namenode
-  
-  user@localhost:hdfs namenode -format
+
+    user@localhost:hdfs namenode -format
 
 Execute the hadoop cluster (Run on the master):
 
@@ -368,20 +369,21 @@ Start MapReduce daemons:
     user@localhost:/opt/hadoop$ start-yarn.sh
 
 Verify Hadoop daemons:
-   #master
-   user@master: jps
-   3344 JpS
-   2233 SecondaryNameNode
-   2908 ResourceManager
-   2544 NameNode
+    #master
+    user@master: jps
+    3344 JpS
+    2233 SecondaryNameNode
+    2908 ResourceManager
+    2544 NameNode
 
-   #slave
-   user@slave: jps
-   3344 JpS
-   2233 NodeManager
-   2544 DataNode
+    #slave
+    user@slave: jps
+    3344 JpS
+    2233 NodeManager
+    2544 DataNode
 
 Ports:
+
 For NameNode – http://master:50070
 For ResourceManager – http://master:8088
 
