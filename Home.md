@@ -1,6 +1,6 @@
 # CATRACA Architecture 
 
-The CATRACA architecture is composed by 3 layers: 
+The CATRACA architecture is composed by 3 modules: 
 
 <p align="center">
   <img src="https://github.com/tinchoa/catraca/blob/master/images/architecture.png">
