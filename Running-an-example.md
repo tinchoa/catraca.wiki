@@ -50,7 +50,6 @@ from $SPARK_HOME
 
 `spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka server> <kafka topic> `
 
-https://github.com/tinchoa/catraca/blob/master/images/experimentos.eps
 * package elasticSearch: TargetHolding:pyspark-elastic:0.4.2
 * connector elastic search: /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
 * connector kafka: /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
