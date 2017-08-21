@@ -385,8 +385,8 @@ Verify Hadoop daemons:
 
 Ports:
 
-For NameNode – http://master:50070
-For ResourceManager – http://master:8088
+* For NameNode – http://master:50070
+* For ResourceManager – http://master:8088
 
 [Source](http://pingax.com/install-apache-hadoop-ubuntu-cluster-setup/)
 
