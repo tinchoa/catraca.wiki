@@ -480,7 +480,11 @@ Start the Elasticsearch service and set it to start automatically on boot:
     sudo update-rc.d kibana defaults 96 9
 
 open kibana on localhost on port 5601
-and click over the devtool section: ![](https://github.com/tinchoa/catraca/blob/master/images/devtool.png)
+and click over the devtool section: ![]()
+
+
+  <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="50%" width="50%"  >
+
 
 create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
 
