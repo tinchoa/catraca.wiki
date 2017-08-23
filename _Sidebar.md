@@ -1,8 +1,8 @@
 ***
 
 * [Architecture](https://github.com/tinchoa/catraca/wiki/home)
-* [Topology](https://github.com/tinchoa/catraca/wiki/Topology)
 * [Installation](https://github.com/tinchoa/catraca/wiki/Installation)
+    * [Topology](https://github.com/tinchoa/catraca/wiki/Topology)
     * [Basic Installation](https://github.com/tinchoa/catraca/wiki/Installation#basic-installing-for-all-servers)
         * [Add public key](https://github.com/tinchoa/catraca/wiki/Installation#add-public-key-authentication)
         * [Install JAVA](https://github.com/tinchoa/catraca/wiki/Installation#java)
