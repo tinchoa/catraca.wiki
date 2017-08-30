@@ -244,9 +244,9 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
 
   
 
-User profile : Update $HOME/.bashcr
+User profile: Update $HOME/.bashcr
 
-    ## User profile : Update $HOME/.bashrc
+    ## User profile: Update $HOME/.bashrc
     user@localhost:~$ sudo gedit .bashrc
 
     ## Update user configuration file by appending the 
@@ -265,14 +265,14 @@ User profile : Update $HOME/.bashcr
     export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
     # -- HADOOP ENVIRONMENT VARIABLES END -- #
 
-Configuration file : hadoop-env.sh
+Configuration file: hadoop-env.sh
 
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo gedit hadoop-env.sh
 
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
-    Configuration file : core-site.xml
+    Configuration file: core-site.xml
 
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano core-site.xml
@@ -283,7 +283,7 @@ Configuration file : hadoop-env.sh
     <value>hdfs://master:9000</value>
     </property>
 
-Configuration file : hdfs-site.xml
+Configuration file: hdfs-site.xml
 
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hdfs-site.xml
@@ -302,7 +302,7 @@ Configuration file : hdfs-site.xml
           <value>file:/opt/hadoop_tmp/hdfs/datanode</value>
      </property>
 
-Configuration file : yarn-site.xml
+Configuration file: yarn-site.xml
 
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano yarn-site.xml
@@ -321,7 +321,7 @@ Configuration file : yarn-site.xml
         <value>master:8050</value>
     </property>
 
-Configuration file : mapred-site.xml
+Configuration file: mapred-site.xml
 
     ## Copy template of mapred-site.xml.template file
     cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
@@ -410,9 +410,9 @@ Ports:
 
 # Spark 
 
-Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyse and classify the data and then to visualize it in the Visualization layer.
+Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyze and classify the data and then to visualize it in the Visualization layer.
 
-install scada
+install scala
 
 `sudo apt-get install scala`
 
