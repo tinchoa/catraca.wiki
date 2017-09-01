@@ -471,10 +471,10 @@ We will install Elasticsearch using the package manager from the Elastic reposit
 
 Once the installation is completed, open the elasticsearch.yml file and restrict the remote access to the Elasticsearch instance:
 
-   sudo nano /etc/elasticsearch/elasticsearch.yml
-   cluster.name: spark
-   network.host: 0.0.0.0
-   http.port: 9200
+    sudo nano /etc/elasticsearch/elasticsearch.yml
+    cluster.name: spark
+    network.host: 0.0.0.0
+    http.port: 9200
 
 
 Start the Elasticsearch service and set it to automatically start on boot:
