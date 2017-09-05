@@ -124,7 +124,9 @@ You should see the output something like this:
     Java HotSpot(TM) 64-Bit Server VM (build 25.66-b17, mixed mode)
 
 
-# Kafka Servers
+# Kafka Cluster
+This section will let you install all the necessary software to run the Kafka Cluster.
+
 
 ## Install ZooKeeper
 Before installing Apache Kafka, you will need to have zookeeper available and running. ZooKeeper is an open source service for maintaining configuration information, providing distributed synchronization, naming and providing group services.
@@ -219,7 +221,7 @@ You should see the following output:
 
 [Source](https://devops.profitbricks.com/tutorials/install-and-configure-apache-kafka-on-ubuntu-1604-1/)
 
-# Spark Servers
+# Spark/Hadoop Cluster
 
 This section will guide you to install Apache Hadoop and Apache Spark in a Multi node/Cluster setup, as it is explained in the [topology](https://github.com/tinchoa/catraca/wiki/Topology) section. The following commands must be executed in ALL nodes of the hadoop/spark cluster. To run the commands on several nodes we recommend the use of [terminator](http://www.linuxandubuntu.com/home/terminator-a-linux-terminal-emulator-with-multiple-terminals-in-one-window)
 
