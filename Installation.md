@@ -512,12 +512,14 @@ and click over the devtool section: ![]()
 create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
 
 the output should be like:
+   
     {
     "acknowledged": true,
     "shards_acknowledged": true
     } 
 
-
+In order to load the CATRACA dashboard, in Kibana go to Management, then saved object and import.
+Import the [CATRACA Dashboad](https://github.com/tinchoa/catraca/blob/master/visualization-layer/dashboard.json) and refresh the page.
 
 
 
@@ -529,6 +531,14 @@ The final step is to install Logstash using the package manager from the Elastic
 
 
 [Source](https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-elk-stack-on-ubuntu-14-04)
-      
+
+![](https://github.com/tinchoa/catraca/blob/master/images/management.png)
+
+Go to dashboard tab in the control panel and you will see the CATRACA Dashboard
+
+
+
+![](https://github.com/tinchoa/catraca/blob/master/images/screen.png)
+
 
 
