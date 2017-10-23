@@ -1,8 +1,13 @@
 # Requierements 
 Apache Kafka version 0.11 [download](https://kafka.apache.org/downloads)
 
-Apache Spark version 2.1.0 [download](https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz)
+Apache Spark version 2.1.0 + Hadoop 2.7 [download](https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz)
 
+ElasticSearch version 5.5.2 [download](https://www.elastic.co/downloads/elasticsearch#ga-release)
+
+Kibana version 5.5.2 [download](https://www.elastic.co/fr/downloads/kibana)
+
+Logstash version 5.5.2 [download](https://www.elastic.co/fr/downloads/logstash)
 
 # CATRACA Topology
 
