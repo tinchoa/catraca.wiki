@@ -1,3 +1,7 @@
+# Requierements 
+Apache Kafka version 0.11 [download](https://kafka.apache.org/downloads)
+Apache Spark version 2.1.0 [download](https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz)
+
 
 # CATRACA Topology
 
