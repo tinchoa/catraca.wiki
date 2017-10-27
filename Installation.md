@@ -430,7 +430,7 @@ install scala
 
 download spark
 
-`wget https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz`
+`wget https://d3kbcqa49mib13.cloudfront.net/spark-2.0.0-bin-hadoop2.6.tgz`
 
     mkdir /opt/spark
 
