@@ -343,14 +343,14 @@ Configuration file: mapred-site.xml
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano mapred-site.xml
 
     ## Paste these lines into <configuration> tag
-   <property>
+    <property>
         <name>mapreduce.job.tracker</name>
         <value>master:5431</value>
-   </property>
-   <property>
+    </property>
+    <property>
         <name>mapred.framework.name</name>
         <value>yarn</value>
-   </property>
+    </property>
 
 
 Update masters
