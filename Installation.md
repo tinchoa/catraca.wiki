@@ -435,7 +435,7 @@ download spark
 
     mkdir /opt/spark
 
-`tar xzf spark-2.0.0-bin-hadoop2.7.tgz -C /opt/spark` 
+`tar xzf spark-2.0.0-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1` 
 
 Now edit .bashrc file located in user’s home directory and add following environment variables:
 
