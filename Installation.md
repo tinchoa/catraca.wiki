@@ -176,7 +176,7 @@ Extract the downloaded archive using tar command in /opt/Kafka:
 
 The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.10-0.10.0.1/bin/ directory.
 
-`    sudo  /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
+`sudo  /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
 
 You should see the following output, if the server has started successfully:
 
@@ -221,6 +221,7 @@ Now, publish a sample messages to Apache Kafka topic called testing by using the
 After running above command, enter some messages like "CATRACA topic working!!" press enter, then enter another message like "Where are you?"
 
 Now, use consumer command to check for messages on Apache Kafka Topic called testing by running the following command:
+In another terminal run:
 
 ##Terminal consumer
 
