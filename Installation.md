@@ -189,7 +189,7 @@ You should see the following output, if the server has started successfully:
 
 Start the Kafka server as a background process:
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties /tmp/kafka.log 2>&1 &
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties &
 
 You now have a Kafka server running and listening on port 9092.
 
