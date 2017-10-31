@@ -442,6 +442,10 @@ Now edit .bashrc file located in user’s home directory and add following envir
     nano ~/.bashrc 
     export SPARK_HOME=/opt/spark/
     export PATH=$PATH:$SPARK_HOME/bin
+
+close the ~/.bashrc file (ctrl + x )
+
+    #update ~/.bashrc
     source ~/.bashrc 
  
 Now edit configuration file spark-env.sh (in $SPARK_HOME/conf/) and set following parameters:
