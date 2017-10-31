@@ -243,7 +243,7 @@ In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing st
 
 First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
 
-    wget http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4-src.tar.gz
+    wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.4/hadoop-2.7.4.tar.gz
 
 
 
@@ -252,7 +252,7 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
     mkdir /opt/hadoop
 
     ## Extract Hadoop source
-    sudo tar -xzvf hadoop-2.7.4-src.tar.gz -C /opt/hadoop
+    sudo tar -xzvf hadoop-2.7.4.tar.gz -C /opt/hadoop
 
     ## Move hadoop-2.7.4 to hadoop folder
     sudo mv hadoop-2.7.4 /opt/hadoop 
