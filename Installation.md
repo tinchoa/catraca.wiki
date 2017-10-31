@@ -431,11 +431,11 @@ install scala
 
 download spark
 
-`wget https://d3kbcqa49mib13.cloudfront.net/spark-2.0.0-bin-hadoop2.6.tgz`
+`wget https://archive.apache.org/dist/spark/spark-2.1.0/spark-2.1.0-bin-hadoop2.7.tgz`
 
     mkdir /opt/spark
 
-`tar xzf spark-2.0.0-bin-hadoop2.6.tgz -C /opt/spark` 
+`tar xzf spark-2.0.0-bin-hadoop2.7.tgz -C /opt/spark` 
 
 Now edit .bashrc file located in user’s home directory and add following environment variables:
 
