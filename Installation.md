@@ -254,15 +254,10 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
     ## Extract Hadoop source
     sudo tar -xzvf hadoop-2.7.4.tar.gz -C /opt/hadoop
 
-    ## Move hadoop-2.7.4 to hadoop folder
-    sudo mv hadoop-2.7.4 /opt/hadoop 
-
   
 
-User profile: Update $HOME/.bashcr
-
     ## User profile: Update $HOME/.bashrc
-    user@localhost:~$ sudo gedit .bashrc
+    user@localhost:~$ sudo nano .bashrc
 
     ## Update user configuration file by appending the 
     ## following environment variables at the end of this file.
