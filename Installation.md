@@ -256,7 +256,7 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
 
   
 
-    ## User profile: Update $HOME/.bashrc
+    ## User profile: 
     user@localhost:~$ sudo nano ~/.bashrc
 
     ## Update user configuration file by appending the 
@@ -274,11 +274,13 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
     export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
     export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
     # -- HADOOP ENVIRONMENT VARIABLES END -- #
+    
+    user@localhost:~$ source ~/.bashrc
 
 Configuration file: hadoop-env.sh
 
     ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo gedit hadoop-env.sh
+    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hadoop-env.sh
 
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
