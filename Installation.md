@@ -149,6 +149,8 @@ Once installation is finished, it will be started as a daemon automatically. By 
 
 You can test it by running the following command:
 
+`sudo apt-get install net-tools`
+
 `netstat -ant | grep :2181`
 
 If everything's fine, you should see the following Output:
@@ -161,7 +163,7 @@ In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal
 
 Download Apache Kafka packet:
 
-`wget http://apache-mirror.rbc.ru/pub/apache/kafka/0.10.1.0/kafka-0.10.1.0-src.tgz`
+`wget http://apache-mirror.rbc.ru/pub/apache/kafka/0.10.1.0/kafka_2.11-0.10.1.0.tgz`
 
 Next, create a directory for Kafka installation:
 
@@ -170,7 +172,7 @@ Next, create a directory for Kafka installation:
 
 Extract the downloaded archive using tar command in /opt/Kafka:
 
-    sudo tar -xvf kafka_2.10-0.10.0.1.tgz -C /opt/Kafka/
+    sudo tar -xvf kafka_2.11-0.10.1.0.tgz -C /opt/Kafka/
 
 The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.10-0.10.0.1/bin/ directory.
 
