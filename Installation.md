@@ -1,4 +1,4 @@
-# Requierements 
+# Requirements 
 Apache Kafka version 0.11 [download](https://kafka.apache.org/downloads)
 
 Apache Spark version 2.1.0 + Hadoop 2.7 [download](https://d3kbcqa49mib13.cloudfront.net/spark-2.1.0-bin-hadoop2.7.tgz)
@@ -11,7 +11,7 @@ Logstash version 5.5.2 [download](https://www.elastic.co/fr/downloads/logstash)
 
 # CATRACA Topology
 
-The topology used in CATRACA is the in Figure
+The topology used in CATRACA is in Figure
 ![Figure 2](https://github.com/tinchoa/catraca/blob/master/images/topology.png)
 
 To access via ssh protocol:
@@ -29,7 +29,7 @@ To access via ssh protocol:
 
 
 
-# Basic installing (for ALL servers)
+# Basic installation (for ALL servers)
 
 The installation process was done in an Ubuntu server 16.04 amd64:
 
@@ -531,7 +531,7 @@ the output should be like:
     } 
 
 In order to load the CATRACA dashboard, in Kibana go to Management, then saved object and import.
-Import the [CATRACA Dashboad](https://github.com/tinchoa/catraca/blob/master/visualization-layer/dashboard.json) and refresh the page.
+Import the [CATRACA Dashboard](https://github.com/tinchoa/catraca/blob/master/visualization-layer/dashboard.json) and refresh the page.
 
 
 
