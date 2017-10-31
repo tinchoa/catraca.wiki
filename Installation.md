@@ -284,7 +284,8 @@ Configuration file: hadoop-env.sh
 
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
-    Configuration file: core-site.xml
+
+Configuration file: core-site.xml
 
     ## To edit file, fire the below given command
     user@localhost:/opt/hadoop/etc/hadoop$ sudo nano core-site.xml
