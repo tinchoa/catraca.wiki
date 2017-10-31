@@ -187,9 +187,9 @@ You should see the following output, if the server has started successfully:
     [2017-07-22 21:43:48,527] INFO [Kafka Server 0], started (kafka.server.KafkaServer)
     [2017-07-22 21:43:48,555] INFO New leader is 0 (kafka.server.ZookeeperLeaderElector$LeaderChangeListener)
 
-You can use nohup with script to start the Kafka server as a background process:
+Start the Kafka server as a background process:
 
-    sudo nohup /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties /tmp/kafka.log 2>&1 &
+    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties /tmp/kafka.log 2>&1 &
 
 You now have a Kafka server running and listening on port 9092.
 
