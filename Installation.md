@@ -452,7 +452,7 @@ Now edit configuration file spark-env.sh (in $SPARK_HOME/conf/) and set followin
 
     cp spark-env.sh.template spark-env.sh
     nano $SPARK_HOME/conf/spark-env.sh
-    export JAVA_HOME=<path-of-Java-installation> (eg: /usr/lib/jvm/java-7-oracle/)
+    export JAVA_HOME=/usr/lib/jvm/java-8-oracle
     export SPARK_WORKER_CORES=8
 
 Create configuration file slaves (in $SPARK_HOME/conf/) and add following entries:
