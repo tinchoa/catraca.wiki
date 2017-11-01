@@ -108,8 +108,9 @@ verify in /etc/ssh/sshd_config that ssh keyless is enable
 
 Check by SSH to all the Slaves
 
-   ssh slave01
-   ssh slave02
+      ssh slave01
+      
+      ssh slave02
 
 ## JAVA
 Before installing each software is mandatory to install JAVA:
