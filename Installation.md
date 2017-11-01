@@ -74,8 +74,9 @@ This generates a private key, id_rsa, and a public key, id_rsa.pub, in the .ssh 
 
 Copy the public key that appears in the screen, and copy it to your clipboard.
 
-Add Public Key to New Remote User
+Add Public Key to New Remote User (slaves)
 To enable the use of SSH key to authenticate as the new remote user, you must add the public key to a special file in the user's home directory.
+For this, copy the content of .ssh/id_rsa.pub (of master) to .ssh/authorized_keys (of all the slaves as well as master)
 
 Create a new directory called .ssh and restrict its permissions with the following commands:
     mkdir .ssh
