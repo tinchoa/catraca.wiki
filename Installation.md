@@ -535,14 +535,17 @@ and click over the devtool section: ![]()
   <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="20%" width="20%"  >
 
 
-create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-module/mapping-elastic-search) 
+create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search) 
+
+go to devtools and paste the mapping content in the console, the press play (green bottom top right) 
 
 the output should be like:
    
     {
     "acknowledged": true,
-    "shards_acknowledged": true
-    } 
+    "shards_acknowledged": true,
+    "index": "spark"
+    }
 
 In order to load the CATRACA dashboard, in Kibana go to Management, then saved object and import.
 Import the [CATRACA Dashboard](https://github.com/tinchoa/catraca/blob/master/visualization-layer/dashboard.json) and refresh the page.
