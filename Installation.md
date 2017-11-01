@@ -102,6 +102,15 @@ restart SSH:
 
 `   service ssh restart`
 
+verify in /etc/ssh/sshd_config that ssh keyless is enable 
+
+    PubkeyAuthentication yes
+
+Check by SSH to all the Slaves
+
+   ssh slave01
+   ssh slave02
+
 ## JAVA
 Before installing each software is mandatory to install JAVA:
 
