@@ -403,8 +403,8 @@ APPLY ONLY IN THE MASTER NODE
 
 APPLY ONLY IN THE SLAVES NODES
 
-    sudo mkdir -p /usr/local/hadoop_tmp/
-    sudo mkdir -p /usr/local/hadoop_tmp/hdfs/datanode
+    sudo mkdir -p /opt/hadoop_tmp/
+    sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
 
 For All nodes
 
