@@ -302,11 +302,11 @@ If you would like to run as hadoop as root (not recomendable) you will possible 
 
 To solve it write these lines in all nodes at  hadoop-env.sh
 
-   export YARN_RESOURCEMANAGER_USER=root
-   export YARN_NODEMANAGER_USER=root
-   export HDFS_NAMENODE_USER=root
-   export HDFS_DATANODE_USER=root
-   export HDFS_JOURNALNODE_USER=root
+    export YARN_RESOURCEMANAGER_USER=root
+    export YARN_NODEMANAGER_USER=root
+    export HDFS_NAMENODE_USER=root
+    export HDFS_DATANODE_USER=root
+    export HDFS_JOURNALNODE_USER=root
 
 Configuration file: core-site.xml
 
