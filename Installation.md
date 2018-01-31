@@ -296,6 +296,18 @@ Configuration file: hadoop-env.sh
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
+If you would like to run as hadoop as root (not recomendable) you will possible have an error message:
+
+###ERROR: Attempting to operate on hdfs namenode as root ERROR: but there is no HDFS_NAMENODE_USER defined. Aborting operation.
+
+To solve it write these lines in all nodes at  hadoop-env.sh
+
+   export YARN_RESOURCEMANAGER_USER=root
+   export YARN_NODEMANAGER_USER=root
+   export HDFS_NAMENODE_USER=root
+   export HDFS_DATANODE_USER=root
+   export HDFS_JOURNALNODE_USER=root
+
 Configuration file: core-site.xml
 
     ## To edit file, fire the below given command
