@@ -501,6 +501,22 @@ Create configuration file slaves (in $SPARK_HOME/conf/) and add following entrie
     slave02
     slave03
 
+Update the spark.defaults files
+
+    nano /opt/spark/conf/spark-defaults.conf
+
+add the following lines
+    
+    spark.master                     spark://master:7077
+    spark.eventLog.enabled           true
+    spark.eventLog.dir               hdfs://namenode:8021/directory
+    spark.serializer                 org.apache.spark.serializer.KryoSerializer
+    spark.driver.memory              5g
+    spark.executor.extraJavaOptions  -XX:+PrintGCDetails -Dkey=value -Dnumbers="on$
+
+
+
+
 on the master node start the cluster:
     /opt/spark/sbin/start-all.sh
  
