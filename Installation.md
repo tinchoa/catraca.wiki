@@ -437,6 +437,22 @@ Verify Hadoop daemons:
     2233 NodeManager
     2544 DataNode
 
+Create a folder in hadoop file system
+
+in the master write
+
+    hdfs dfsadmin -safemode leave
+    hadoop fs -mkdir /user
+    hadoop fs -mkdir /user/app
+
+Upload a file to the new created path:
+    
+    hdfs dfs -put <file> /user/app
+    hdfs dfs -ls /user/app/
+
+
+for more HDFS commands follow the [hdfs web site](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html)
+
 Ports:
 
 * For NameNode – http://master:50070
