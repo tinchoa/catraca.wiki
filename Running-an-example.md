@@ -12,7 +12,7 @@ from $SPARK_HOME
 
 `bin/spark-submit --master spark://master:7077 new-offline.py  hdfs://master:9000/user/app/dataset.csv`
 
-* python code:  [[new-offline.py|https://github.com/tinchoa/catraca/blob/master/processing-module/new-offline.py]] 
+* python code:  [[new-offline.py|https://github.com/tinchoa/catraca/blob/master/processing-layer/new-offline.py]] 
 
 This example could be also executed in pyspark shell
 
