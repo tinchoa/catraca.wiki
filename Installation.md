@@ -31,6 +31,11 @@ To access via ssh protocol:
 
 # Basic installation (for ALL servers)
 
+Requirements:
+     sudo apt-get install python-setuptools python-dev build-essential
+     sudo pip install numpy
+    
+
 The installation process was done in an Ubuntu server 16.04 amd64:
 
 for all nodes, we suggest to edit the 
@@ -481,6 +486,8 @@ Now edit .bashrc file located in user’s home directory and add following envir
     nano ~/.bashrc 
     export SPARK_HOME=/opt/spark/
     export PATH=$PATH:$SPARK_HOME/bin
+    export PYSPARK_DRIVER_PYTHON=ipython
+
 
 close the ~/.bashrc file (ctrl + x )
 
