@@ -51,10 +51,11 @@ and modify the file as following:
     10.10.10.10 kibana
 
 Requirements:
-     sudo apt-get install python-setuptools python-dev build-essential
-     sudo pip install numpy
-     sudo pip install sklearn
-     sudo pip install scipy
+
+    sudo apt-get install python-setuptools python-dev build-essential
+    sudo pip install numpy
+    sudo pip install sklearn
+    sudo pip install scipy
 
 verify that all requeriments where installed with:
     sudo pip freeze
