@@ -56,6 +56,8 @@ Requirements:
      sudo pip install sklearn
      sudo pip install scipy
 
+verify that all requeriments where installed with:
+    sudo pip freeze
 
 ##  Add Public Key Authentication
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
