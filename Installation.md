@@ -30,11 +30,7 @@ To access via ssh protocol:
 
 
 # Basic installation (for ALL servers)
-
-Requirements:
-     sudo apt-get install python-setuptools python-dev build-essential
-     sudo pip install numpy
-    
+  
 
 The installation process was done in an Ubuntu server 16.04 amd64:
 
@@ -53,6 +49,12 @@ and modify the file as following:
     10.10.10.3 kafka02
     10.10.10.15 elastic1   
     10.10.10.10 kibana
+
+Requirements:
+     sudo apt-get install python-setuptools python-dev build-essential
+     sudo pip install numpy
+     sudo pip install sklearn
+     sudo pip install scipy
 
 
 ##  Add Public Key Authentication
