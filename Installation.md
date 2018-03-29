@@ -528,11 +528,11 @@ add the following lines
 
 
 Add dependencies.
-Access to path $HOME_SPARK (/opt/spark)
+Access to path $SPARK_HOME (/opt/spark)
 download the following packages
 
       wget http://central.maven.org/maven2/org/apache/spark/spark-streaming-kafka-0-8-assembly_2.11/2.1.1/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
-      wget 
+      wget http://central.maven.org/maven2/org/elasticsearch/elasticsearch-spark-20_2.10/5.5.1/elasticsearch-spark-20_2.10-5.5.1.jar
 
 
 on the master node start the cluster:
