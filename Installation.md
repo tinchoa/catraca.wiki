@@ -527,6 +527,12 @@ add the following lines
     spark.executor.extraJavaOptions  -XX:+PrintGCDetails -Dkey=value -Dnumbers="on$
 
 
+Add dependencies.
+Access to path $HOME_SPARK (/opt/spark)
+download the following packages
+
+      wget http://central.maven.org/maven2/org/apache/spark/spark-streaming-kafka-0-8-assembly_2.11/2.1.1/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
+      wget 
 
 
 on the master node start the cluster:
