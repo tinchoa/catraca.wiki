@@ -64,7 +64,7 @@ verify that all requeriments where installed with:
     sudo pip freeze
 
 ##  Add Public Key Authentication
-Nodes must communicate between each other to send commands. To achieve these we need to establish ssh key-less communications. 
+Nodes must communicate between each other to send commands. To achieve this we need to establish ssh key-less communications. 
 
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
 
