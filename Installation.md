@@ -50,17 +50,22 @@ and modify the file as following:
     10.10.10.15 elastic1   
     10.10.10.10 kibana
 
+verify that all nodes has its proper name, for example 'master' MUST be master. To change the name run:
+    
+    sudo hostname  master
+
 Requirements:
 
-    sudo apt-get install python-setuptools python-dev build-essential
-    sudo pip install numpy
-    sudo pip install sklearn
-    sudo pip install scipy
+    sudo apt-get install python-setuptools python-dev build-essential python-pip
+    sudo pip install numpy sklearn scipy
+
 
 verify that all requeriments where installed with:
     sudo pip freeze
 
 ##  Add Public Key Authentication
+Nodes must communicate between each other to send commands. To achieve these we need to establish ssh key-less communications. 
+
 To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
 
 `sudo apt-get install openssh-server openssh-client`
@@ -116,11 +121,13 @@ verify in /etc/ssh/sshd_config that ssh keyless is enable
 
     PubkeyAuthentication yes
 
-Check by SSH to all the Slaves
+Check by SSH to all the Slaves and to the Master
 
       ssh slave01
-      
       ssh slave02
+      ssh master
+
+Repeat the previous steps for key-less for all slaves and for the master.   
 
 ## JAVA
 Before installing each software is mandatory to install JAVA:
@@ -184,7 +191,8 @@ In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal
 
 Download Apache Kafka packet:
 
-`wget http://apache-mirror.rbc.ru/pub/apache/kafka/0.10.1.0/kafka_2.11-0.10.1.0.tgz`
+    `wget  http://apache-mirror.rbc.ru/pub/apache/kafka/1.1.0/kafka_2.12-1.1.0.tgz`
+
 
 Next, create a directory for Kafka installation:
 
@@ -193,11 +201,11 @@ Next, create a directory for Kafka installation:
 
 Extract the downloaded archive using tar command in /opt/Kafka:
 
-    sudo tar -xvf kafka_2.11-0.10.1.0.tgz -C /opt/Kafka/
+    sudo tar -xvf kafka_2.12-1.1.0.tgz -C /opt/Kafka/
 
-The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.10-0.10.0.1/bin/ directory.
+The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.12-1.1.0/bin/ directory.
 
-`sudo  /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
+    `sudo  /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
 
 You should see the following output, if the server has started successfully:
 
@@ -210,7 +218,7 @@ You should see the following output, if the server has started successfully:
 
 Start the Kafka server as a background process:
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties &
+    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.12-1.1.0/config/server.properties &
 
 You now have a Kafka server running and listening on port 9092.
 
@@ -229,7 +237,7 @@ You should see the following output:
 
 Now, ask Zookeeper to list available topics on Apache Kafka by running the following command:
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --list --zookeeper localhost:2181
+    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 
 You should see the following output:
 
@@ -237,7 +245,7 @@ You should see the following output:
 
 Now, publish a sample messages to Apache Kafka topic called testing by using the following producer command:
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic testing
+    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic testing
 
 After running above command, enter some messages like "CATRACA topic working!!" press enter, then enter another message like "Where are you?"
 
@@ -246,7 +254,7 @@ In another terminal run:
 
 ##Terminal consumer
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
+    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
 
 You should see the following output:
 
@@ -264,16 +272,16 @@ In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing st
 
 First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
 
-    wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.4/hadoop-2.7.4.tar.gz
+    wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.5/hadoop-2.7.5.tar.gz
 
 
 
     ## Locate to hadoop installation parent dir
     user@localhost:~$ cd /opt/ 
-    mkdir /opt/hadoop
+    mkdir -p /opt/hadoop
 
     ## Extract Hadoop source
-    sudo tar -xzvf hadoop-2.7.4.tar.gz -C /opt/hadoop/ --strip-components=1
+    sudo tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
 
   
 
@@ -408,12 +416,10 @@ Update the directory of slave nodes of Hadoop cluster
 
 APPLY ONLY IN THE MASTER NODE
 
-    sudo mkdir -p /opt/hadoop_tmp/
     sudo mkdir -p /opt/hadoop_tmp/hdfs/namenode
 
 APPLY ONLY IN THE SLAVES NODES
 
-    sudo mkdir -p /opt/hadoop_tmp/
     sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
 
 For All nodes
@@ -426,11 +432,11 @@ Execute the hadoop cluster (Run on the master):
 
 Start hdfs daemons
 
-    user@localhost:/opt/hadoop$ start-dfs.sh
+    user@localhost:/opt/hadoop/sbin$ start-dfs.sh
 
 Start MapReduce daemons:
 
-    user@localhost:/opt/hadoop$ start-yarn.sh
+    user@localhost:/opt/hadoop/sbin$ start-yarn.sh
 
 Verify Hadoop daemons:
 
@@ -474,9 +480,9 @@ Ports:
 
 Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyze and classify the data and then to visualize it in the Visualization layer.
 
-install scala
+install scala in all machines:
 
-`sudo apt-get install scala`
+    `sudo apt-get install scala`
 
 download spark
 
@@ -513,6 +519,10 @@ Create configuration file slaves (in $SPARK_HOME/conf/) and add following entrie
     slave02
     slave03
 
+copy the spark.defaults
+    
+    mv /opt/spark/conf/spark-defaults.conf.template /opt/spark/conf/spark-defaults.conf
+
 Update the spark.defaults files
 
     nano /opt/spark/conf/spark-defaults.conf
@@ -525,6 +535,11 @@ add the following lines
     spark.serializer                 org.apache.spark.serializer.KryoSerializer
     spark.driver.memory              5g
     spark.executor.extraJavaOptions  -XX:+PrintGCDetails -Dkey=value -Dnumbers="on$
+
+NOTE: the  spark.driver.memory   must be adjusted according to the slaves machine, the MINIMUM configuration is 512m.
+
+create the spark-events folder in the master
+    mkdir /tmp/spark-events 
 
 
 Add dependencies.
@@ -557,7 +572,7 @@ We will install Elasticsearch using the package manager from the Elastic reposit
     wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
     echo "deb https://artifacts.elastic.co/packages/5.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-5.x.list
     sudo apt update
-    sudo apt install elasticsearch
+    sudo apt-get install elasticsearch
 
 Once the installation is completed, open the elasticsearch.yml file and restrict the remote access to the Elasticsearch instance:
 
@@ -566,6 +581,7 @@ Once the installation is completed, open the elasticsearch.yml file and restrict
     network.host: 0.0.0.0
     http.port: 9200
 
+in /etc/elaticsearch/jvm.options memory must be configured according with the machine, MINiMUM is 512m.
 
 Start the Elasticsearch service and set it to automatically start on boot:
 
@@ -577,7 +593,7 @@ Start the Elasticsearch service and set it to automatically start on boot:
 
 Same as Elasticsearch, we will install Kibana using the package manager from the Elastic repository.
 
-    sudo apt install kibana
+    sudo apt-get install kibana
 
 Once the installation is completed, open the kibana.yml file and restrict the remote access to the Kibana instance:
 
@@ -596,8 +612,9 @@ and click over the devtool section: ![]()
 
   <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="20%" width="20%"  >
 
+Configure the "index patter" as 'spark' (without quotation marks).
 
-create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search) 
+create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose 'spark' (without quotation marks).
 
 go to devtools and paste the mapping content in the console, the press play (green bottom top right) 
 
