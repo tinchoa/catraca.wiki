@@ -9,7 +9,7 @@
     * [Kafka Cluster](https://github.com/tinchoa/catraca/wiki/Installation#kafka-servers)
         * [Install Zookeeper](https://github.com/tinchoa/catraca/wiki/Installation#install-zookeeper)
         * [Install Kafka](https://github.com/tinchoa/catraca/wiki/Installation#apache-kafka)
-   * [Spark/Hadoop Cluster](https://github.com/tinchoa/catraca/wiki/Installation#spark-servers)
+   * [Spark/Hadoop Cluster](https://github.com/tinchoa/catraca/wiki/Installation#sparkhadoop-cluster)
         * [Install Hadoop](https://github.com/tinchoa/catraca/wiki/Installation#hadoop)
         * [Install Spark](https://github.com/tinchoa/catraca/wiki/Installation#spark)
    * [ElastickStack Cluster](https://github.com/tinchoa/catraca/wiki/Installation#elasticstack)
