@@ -281,7 +281,7 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
     mkdir -p /opt/hadoop
 
     ## Extract Hadoop source
-    sudo tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
+    tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
 
   
 
