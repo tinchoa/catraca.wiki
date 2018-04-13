@@ -428,7 +428,9 @@ Format Namenode
 
     hdfs namenode -format
 
-Execute the hadoop cluster (Run on the master):
+APPLY ONLY IN THE MASTER NODE
+
+Execute the hadoop cluster:
 
 Start hdfs daemons
 
@@ -438,24 +440,26 @@ Start MapReduce daemons:
 
     /opt/hadoop/sbin$ start-yarn.sh
 
+APPLY IN ALL NODES (SLAVES AND MASTERS)
+
 Verify Hadoop daemons:
 
-    #master
-    user@master: jps
+    jps
+
+    # Output for Master node
     3344 JpS
     2233 SecondaryNameNode
     2908 ResourceManager
     2544 NameNode
 
-    #slave
-    user@slave: jps
+    ## Output for Slave nodes
     3344 JpS
     2233 NodeManager
     2544 DataNode
 
-Create a folder in hadoop file system
+APPLY ONLY IN THE MASTER NODE
 
-in the master write
+Create a folder in hadoop file system
 
     hdfs dfsadmin -safemode leave
     hadoop fs -mkdir /user
