@@ -272,12 +272,13 @@ In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing st
 
 First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
 
+APPLY IN ALL NODES (SLAVES AND MASTERS)
+
     wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.5/hadoop-2.7.5.tar.gz
 
 
 
     ## Locate to hadoop installation parent dir
-    user@localhost:~$ cd /opt/ 
     mkdir -p /opt/hadoop
 
     ## Extract Hadoop source
@@ -286,7 +287,7 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
   
 
     ## User profile: 
-    user@localhost:~$ sudo nano ~/.bashrc
+    sudo nano ~/.bashrc
 
     ## Update user configuration file by appending the 
     ## following environment variables at the end of this file.
@@ -304,12 +305,12 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
     export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
     # -- HADOOP ENVIRONMENT VARIABLES END -- #
     
-    user@localhost:~$ source ~/.bashrc
+    source ~/.bashrc
 
 Configuration file: hadoop-env.sh
 
     ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hadoop-env.sh
+    sudo nano /opt/hadoop/etc/hadoop/hadoop-env.sh
 
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
@@ -328,8 +329,8 @@ To solve it write these lines in all nodes at  hadoop-env.sh
 
 Configuration file: core-site.xml
 
-    ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano core-site.xml
+    ## To edit file, enter the following command
+    sudo nano /opt/hadoop/etc/hadoop/core-site.xml
 
     ## Paste these lines into <configuration> tag
     <property>
@@ -339,8 +340,8 @@ Configuration file: core-site.xml
 
 Configuration file: hdfs-site.xml
 
-    ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano hdfs-site.xml
+    ## To edit file, enter the following command
+    sudo nano /opt/hadoop/etc/hadoop/hdfs-site.xml
 
     ## Paste these lines into <configuration> tag
     <property>
@@ -358,8 +359,8 @@ Configuration file: hdfs-site.xml
 
 Configuration file: yarn-site.xml
 
-    ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano yarn-site.xml
+    ## To edit file, enter the following command
+    sudo nano /opt/hadoop/etc/hadoop/yarn-site.xml
 
     ## Paste/Update these lines into <configuration> tag
     <property>
@@ -381,7 +382,7 @@ Configuration file: mapred-site.xml
     cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
 
     ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano mapred-site.xml
+    sudo nano /opt/hadoop/etc/hadoop/mapred-site.xml
 
     ## Paste these lines into <configuration> tag
     <property>
@@ -397,17 +398,16 @@ Configuration file: mapred-site.xml
 Update masters
 
     ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano masters
+    sudo nano /opt/hadoop/etc/hadoop/masters
 
     ## Add name of master nodes
     master
 
 Update slaves
 
-Update the directory of slave nodes of Hadoop cluster
-
+    ## Update the directory of slave nodes of Hadoop cluster
     ## To edit file, fire the below given command
-    user@localhost:/opt/hadoop/etc/hadoop$ sudo nano slaves
+    sudo nano /opt/hadoop/etc/hadoop/slaves
 
     ## Add name of slave nodes
     slave01
@@ -422,21 +422,21 @@ APPLY ONLY IN THE SLAVES NODES
 
     sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
 
-For All nodes
+APPLY IN ALL NODES (SLAVES AND MASTERS)
 
 Format Namenode
 
-    user@localhost:hdfs namenode -format
+    hdfs namenode -format
 
 Execute the hadoop cluster (Run on the master):
 
 Start hdfs daemons
 
-    user@localhost:/opt/hadoop/sbin$ start-dfs.sh
+    /opt/hadoop/sbin$ start-dfs.sh
 
 Start MapReduce daemons:
 
-    user@localhost:/opt/hadoop/sbin$ start-yarn.sh
+    /opt/hadoop/sbin$ start-yarn.sh
 
 Verify Hadoop daemons:
 
