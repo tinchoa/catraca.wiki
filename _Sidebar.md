@@ -6,7 +6,7 @@
     * [Basic Installation](https://github.com/tinchoa/catraca/wiki/Installation#basic-installation-for-all-servers)
         * [Add public key](https://github.com/tinchoa/catraca/wiki/Installation#add-public-key-authentication)
         * [Install JAVA](https://github.com/tinchoa/catraca/wiki/Installation#java)
-    * [Kafka Cluster](https://github.com/tinchoa/catraca/wiki/Installation#kafka-servers)
+    * [Kafka Cluster](https://github.com/tinchoa/catraca/wiki/Installation#kafka-cluster)
         * [Install Zookeeper](https://github.com/tinchoa/catraca/wiki/Installation#install-zookeeper)
         * [Install Kafka](https://github.com/tinchoa/catraca/wiki/Installation#apache-kafka)
    * [Spark/Hadoop Cluster](https://github.com/tinchoa/catraca/wiki/Installation#sparkhadoop-cluster)
