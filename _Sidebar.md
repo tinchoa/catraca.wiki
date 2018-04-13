@@ -3,7 +3,7 @@
 * [Architecture](https://github.com/tinchoa/catraca/wiki/home)
 * [Installation](https://github.com/tinchoa/catraca/wiki/Installation)
     * [Topology](https://github.com/tinchoa/catraca/wiki/Installation#catraca-topology)
-    * [Basic Installation](https://github.com/tinchoa/catraca/wiki/Installation#basic-installing-for-all-servers)
+    * [Basic Installation](https://github.com/tinchoa/catraca/wiki/Installation#basic-installation-for-all-servers)
         * [Add public key](https://github.com/tinchoa/catraca/wiki/Installation#add-public-key-authentication)
         * [Install JAVA](https://github.com/tinchoa/catraca/wiki/Installation#java)
     * [Kafka Cluster](https://github.com/tinchoa/catraca/wiki/Installation#kafka-servers)
