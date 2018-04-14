@@ -499,7 +499,7 @@ download spark
 Now edit .bashrc file located in user’s home directory and add following environment variables:
 
     nano ~/.bashrc 
-    export SPARK_HOME=/opt/spark/
+    export SPARK_HOME=/opt/spark
     export PATH=$PATH:$SPARK_HOME/bin
     export PYSPARK_DRIVER_PYTHON=ipython
 
