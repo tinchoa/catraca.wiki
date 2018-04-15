@@ -76,7 +76,7 @@ Assuming your local user is called "localuser", you will see the output similar 
 
 Next, you will be prompted for a passphrase to secure the key with. You may either enter a passphrase or leave the passphrase blank.
 
-Note: If you leave the passphrase blank, you will be able to use the private key for authentication without entering a passphrase. If you enter a passphrase, you will need both the private key and the passphrase to log in. Securing your keys with passphrases is more secure, but both methods have their uses and are more secure than basic password authentication.
+**NOTE**: If you leave the passphrase blank, you will be able to use the private key for authentication without entering a passphrase. If you enter a passphrase, you will need both the private key and the passphrase to log in. Securing your keys with passphrases is more secure, but both methods have their uses and are more secure than basic password authentication.
 
 This generates a key-pair, private key `id_rsa` and a public key `id_rsa.pub`, in the .ssh directory of the localuser's home directory. 
 
