@@ -592,7 +592,7 @@ Ports:
 [Source](https://markobigdata.com/2016/08/01/apache-spark-2-0-0-installation-and-configuration/)
 
 
-# ElasticStack
+# ElasticStack Cluster
 
 In CATRACA, we use the elasticstack software Logstash, ElasticSearch, and Kibana.  Logstash is used to collect and parse logs from application or IDS and send them to kafka. The output of the processing layer is sent to the elasticsearch which provides a fast search and store service. Elasticsearch communicates through queries with the user interface that runs in the Kibana environment in which it can represent the results to be viewed by the user.
 
