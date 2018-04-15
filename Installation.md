@@ -193,7 +193,7 @@ In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal
 
 Download Apache Kafka packet:
 
-    `wget  http://apache-mirror.rbc.ru/pub/apache/kafka/1.1.0/kafka_2.12-1.1.0.tgz`
+    wget  http://apache-mirror.rbc.ru/pub/apache/kafka/1.1.0/kafka_2.12-1.1.0.tgz
 
 
 Next, create a directory for Kafka installation:
@@ -207,7 +207,7 @@ Extract the downloaded archive using tar command in /opt/Kafka:
 
 The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.12-1.1.0/bin/ directory.
 
-    `sudo  /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties`
+    sudo  /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties
 
 You should see the following output, if the server has started successfully:
 
