@@ -1,6 +1,7 @@
 ***
 
-* [Architecture](https://github.com/tinchoa/catraca/wiki/home)
+* [Home](https://github.com/tinchoa/catraca/wiki/home)
+* [Architecture](https://github.com/tinchoa/catraca/wiki/Architecture)
 * [Installation](https://github.com/tinchoa/catraca/wiki/Installation)
     * [Topology](https://github.com/tinchoa/catraca/wiki/Installation#catraca-topology)
     * [Basic Installation](https://github.com/tinchoa/catraca/wiki/Installation#basic-installation-for-all-servers)
