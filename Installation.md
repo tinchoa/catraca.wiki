@@ -36,7 +36,7 @@ The installation process was done in an Ubuntu server 16.04 amd64:
 
 for all nodes, we suggest to edit the 
 
-`nano /etc/hosts`
+    sudo nano /etc/hosts
 
 and modify the file as following:
  
@@ -132,7 +132,7 @@ Repeat the previous steps for key-less for all slaves and for the master.
 ## JAVA
 Before installing each software is mandatory to install JAVA:
 
-`sudo add-apt-repository -y ppa:webupd8team/java`
+    sudo add-apt-repository -y ppa:webupd8team/java
 
 You should see the following output:
 
@@ -148,13 +148,13 @@ You should see the following output:
 
 Next, update the metadata of the new repository by running the following command:
 
-sudo apt-get update
+    sudo apt-get update
 Once you have finished, run the following command to install JDK 8:
 
-sudo apt-get install oracle-java8-installer -y
+    sudo apt-get install oracle-java8-installer -y
 You can also verify that JDK 8 is installed properly by running the following command:
 
-sudo java -version
+    sudo java -version
 You should see the output something like this:
 
     java version "1.8.0_66"
