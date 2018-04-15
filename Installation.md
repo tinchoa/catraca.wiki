@@ -15,12 +15,16 @@ The topology used in CATRACA is in Figure
 ![Figure 2](https://github.com/tinchoa/catraca/blob/master/images/topology.png)
 
 In this tutorial, all servers are in the same network `10.10.10.0/24` for simplicity with the following IP
+
 * kafka01: 10.10.10.7
 * kafka02: 10.10.10.3
+
 * master: 10.10.10.6
+
 * slave01: 10.10.10.9
 * slave02: 10.10.10.13
 * slave03: 10.10.10.11
+
 * elastic01: 10.10.10.15
 * kibana01: 10.10.10.10
 
