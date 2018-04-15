@@ -4,7 +4,7 @@ The CATRACA Wiki has three main sections.
 
 * [Installation](https://github.com/tinchoa/catraca/wiki/Installation) 
 
-* [Running an Example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
+* [Running an example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
 
 
 ***
