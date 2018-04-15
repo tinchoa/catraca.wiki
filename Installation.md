@@ -28,7 +28,7 @@ This tutorial supposes all servers are in the network `10.10.10.0/24` with the f
 * elastic01: 10.10.10.15
 * kibana01: 10.10.10.10
 
-The IP addresses can be customized according to your network settings.
+The IP addresses, however, can be customized according to your network settings.
 
 # Basic installation (for ALL servers)
   
