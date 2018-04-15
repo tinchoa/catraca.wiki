@@ -279,15 +279,16 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
 
     wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.5/hadoop-2.7.5.tar.gz
 
-Locate to hadoop installation parent dir
+Create the hadoop installation parent dir
+
     mkdir -p /opt/hadoop
 
 Extract Hadoop source
+
     tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
 
-  
-
 User profile: 
+
     sudo nano ~/.bashrc
 
 Update user configuration file by appending the following environment variables at the end of this file.
@@ -313,10 +314,11 @@ Load the new environment variables.
 ### Configuration file: `hadoop-env.sh`
 
 To edit file, run 
+
     sudo nano /opt/hadoop/etc/hadoop/hadoop-env.sh
 
-And insert the following
-    ## Update JAVA_HOME variable,
+And insert the following to update JAVA_HOME variable
+
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 If you would like to run as hadoop as root (not recomendable) you will possible have an error message:
@@ -334,9 +336,11 @@ To solve it write these lines in all nodes at `hadoop-env.sh`
 ### Configuration file: `core-site.xml`
 
 To edit file, enter the following command
+
     sudo nano /opt/hadoop/etc/hadoop/core-site.xml
 
 Paste these lines into `<configuration>` tag
+
     <property>
     <name>fs.default.name</name>
     <value>hdfs://master:9000</value>
@@ -345,9 +349,11 @@ Paste these lines into `<configuration>` tag
 ### Configuration file: `hdfs-site.xml`
 
 To edit file, enter the following command
+
     sudo nano /opt/hadoop/etc/hadoop/hdfs-site.xml
 
 Paste these lines into `<configuration>` tag
+
     <property>
           <name>dfs.replication</name>
           <value>3</value>
@@ -364,9 +370,11 @@ Paste these lines into `<configuration>` tag
 ### Configuration file: `yarn-site.xml`
 
 To edit file, enter the following command
+
     sudo nano /opt/hadoop/etc/hadoop/yarn-site.xml
 
 Paste/Update these lines into `<configuration>` tag
+
     <property>
         <name>yarn.resourcemanager.resource-tracker.address</name>
 	<value>master:8025</value>
@@ -383,12 +391,15 @@ Paste/Update these lines into `<configuration>` tag
 ### Configuration file: `mapred-site.xml`
 
 Copy template of `mapred-site.xml.template` file
+
     cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
 
 To edit file, fire the below given command
+
     sudo nano /opt/hadoop/etc/hadoop/mapred-site.xml
 
 Paste these lines into `<configuration>` tag
+
     <property>
         <name>mapreduce.job.tracker</name>
         <value>master:5431</value>
@@ -402,9 +413,11 @@ Paste these lines into `<configuration>` tag
 ### Update masters
 
 To edit file, fire the below given command
+
     sudo nano /opt/hadoop/etc/hadoop/masters
 
 Add name of master nodes
+
     master
 
 ### Update slaves
@@ -412,9 +425,11 @@ Add name of master nodes
 Update the directory of slave nodes of Hadoop cluster.
 
 To edit file, run
+
     sudo nano /opt/hadoop/etc/hadoop/slaves
 
 Add name of slave nodes
+
     slave01
     slave02
     slave03
@@ -452,12 +467,14 @@ Verify Hadoop daemons:
     jps
 
 Output for Master node
+
     3344 JpS
     2233 SecondaryNameNode
     2908 ResourceManager
     2544 NameNode
 
 Output for Slave nodes
+
     3344 JpS
     2233 NodeManager
     2544 DataNode
