@@ -4,7 +4,7 @@ Connect Spark Master (`10.10.10.6`):
 
     ssh -i cloud.pem ubuntu@10.10.10.6
 
-Upload the dataset to hdfs:
+Upload your dataset file to hdfs:
 
     hdfs dfs -put dataset.csv /user/app
 
