@@ -565,10 +565,10 @@ add the following lines
     spark.eventLog.enabled           true
     spark.eventLog.dir               /tmp/
     spark.serializer                 org.apache.spark.serializer.KryoSerializer
-    spark.driver.memory              **5g**
+    spark.driver.memory              5g
     spark.executor.extraJavaOptions  -XX:+PrintGCDetails -Dkey=value -Dnumbers="on$
 
-NOTE: the  spark.driver.memory   must be adjusted according to the slaves machine, the MINIMUM configuration is 512m.
+**NOTE**: the `spark.driver.memory` parameter must be adjusted according to the slaves machine, the MINIMUM configuration is `512m`.
 
 Create the spark-events folder in the master
 
@@ -611,7 +611,7 @@ Once the installation is completed, open the elasticsearch.yml file and restrict
     network.host: 0.0.0.0
     http.port: 9200
 
-in `/etc/elaticsearch/jvm.options` memory must be configured according with the machine, MINIMUM is 512m.
+**NOTE**: in `/etc/elaticsearch/jvm.options` memory must be configured according with the machine, MINIMUM is `512m`.
 
 Start the Elasticsearch service and set it to automatically start on boot:
 
