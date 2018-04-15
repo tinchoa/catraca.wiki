@@ -32,13 +32,9 @@ To access via ssh protocol:
 # Basic installation (for ALL servers)
   
 
-The installation process was done in an Ubuntu server 16.04 amd64:
+This installation process was done in **Ubuntu server 16.04 amd64** servers.
 
-for all nodes, we suggest to edit the 
-
-    sudo nano /etc/hosts
-
-and modify the file as following:
+for all nodes, we suggest to edit the `/etc/hosts` and modify the file as following:
  
     127.0.0.1 localhost
     10.10.10.6 master
@@ -50,7 +46,7 @@ and modify the file as following:
     10.10.10.15 elastic1   
     10.10.10.10 kibana
 
-verify that all nodes has its proper name, for example 'master' MUST be master. To change the name run:
+verify that all nodes has its own hostname correct, e.g. the master node hostname MUST be 'master'. To change the name run:
     
     sudo hostname  master
 
@@ -63,18 +59,17 @@ Requirements:
 verify that all requeriments where installed with:
     sudo pip freeze
 
-##  Add Public Key Authentication
+##  Configure Public Key Authentication
 Nodes must communicate between each other to send commands. To achieve this we need to establish ssh key-less communications. 
 
-To generate a new key pair, enter the following command at the terminal of your local machine (ie. your computer):
+To generate a new key pair, enter the following command at the terminal of your local machine (i.e. your computer):
 
-`sudo apt-get install openssh-server openssh-client`
+    sudo apt-get install openssh-server openssh-client
 
-`ssh-keygen -t rsa -P ""`
+    ssh-keygen -t rsa -P ""
 
-Assuming your local user is called "localuser", you will see output that looks like the following:
+Assuming your local user is called "localuser", you will see the output similar to the following:
 
-    ssh-keygen output
     Generating public/private rsa key pair.
     Enter file in which to save the key (/Users/localuser/.ssh/id_rsa):
     Hit return to accept this file name and path (or enter a new name).
@@ -83,15 +78,16 @@ Next, you will be prompted for a passphrase to secure the key with. You may eith
 
 Note: If you leave the passphrase blank, you will be able to use the private key for authentication without entering a passphrase. If you enter a passphrase, you will need both the private key and the passphrase to log in. Securing your keys with passphrases is more secure, but both methods have their uses and are more secure than basic password authentication.
 
-This generates a private key, id_rsa, and a public key, id_rsa.pub, in the .ssh directory of the localuser's home directory. 
+This generates a key-pair, private key `id_rsa` and a public key `id_rsa.pub`, in the .ssh directory of the localuser's home directory. 
 
-`cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
+`cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys`
 
 Copy the public key that appears in the screen, and copy it to your clipboard.
 
-Add Public Key to New Remote User (slaves)
+### Add Public Key to New Remote User (slaves)
 To enable the use of SSH key to authenticate as the new remote user, you must add the public key to a special file in the user's home directory.
-For this, copy the content of .ssh/id_rsa.pub (of master) to .ssh/authorized_keys (of all the slaves as well as master)
+
+For this, copy the content of `~/.ssh/id_rsa.pub` from the master node and paste it on the `~/.ssh/authorized_keys` file of all the slaves as well as master.
 
 Create a new directory called .ssh and restrict its permissions with the following commands:
     mkdir .ssh
@@ -115,9 +111,9 @@ Type this command once to return to the root user:
 
 restart SSH:
 
-`   service ssh restart`
+    service ssh restart
 
-verify in /etc/ssh/sshd_config that ssh keyless is enable 
+verify in `/etc/ssh/sshd_config` that ssh by key-pair authentication is enable 
 
     PubkeyAuthentication yes
 
@@ -151,12 +147,15 @@ You should see the following output:
 Next, update the metadata of the new repository by running the following command:
 
     sudo apt-get update
+
 Once you have finished, run the following command to install JDK 8:
 
     sudo apt-get install oracle-java8-installer -y
+
 You can also verify that JDK 8 is installed properly by running the following command:
 
     sudo java -version
+
 You should see the output something like this:
 
     java version "1.8.0_66"
@@ -167,29 +166,29 @@ You should see the output something like this:
 # Kafka Cluster
 This section will let you install all the necessary software to run the Kafka Cluster.
 
-
 ## Install ZooKeeper
 Before installing Apache Kafka, you will need to have zookeeper available and running. ZooKeeper is an open source service for maintaining configuration information, providing distributed synchronization, naming and providing group services.
 
 By default, ZooKeeper package is available in Ubuntu's default repository, you can install it by running the following command:
 
-`sudo apt-get install zookeeperd`
+    sudo apt-get install zookeeperd
 
 Once installation is finished, it will be started as a daemon automatically. By default, ZooKeeper will run on port 2181.
 
 You can test it by running the following command:
 
-`sudo apt-get install net-tools`
-
-`netstat -ant | grep :2181`
+    sudo apt-get install net-tools
+    netstat -ant | grep :2181
 
 If everything's fine, you should see the following Output:
 
-`tcp6       0      0 :::2181                 :::*                    LISTEN`
+    tcp6       0      0 :::2181                 :::*                    LISTEN
 
 # Apache Kafka
 
 In CATRACA, [Apache Kafka](https://kafka.apache.org) acts as a kind of universal pipeline for data. Kafka is a distributed messaging system, originally developed at LinkedIn.
+
+## Installing Kafka
 
 Download Apache Kafka packet:
 
@@ -198,16 +197,18 @@ Download Apache Kafka packet:
 
 Next, create a directory for Kafka installation:
 
-    sudo mkdir /opt/Kafka
-    cd /opt/Kafka
+    mkdir /opt/kafka
+    cd /opt/kafka
 
-Extract the downloaded archive using tar command in /opt/Kafka:
+Extract the downloaded archive using tar command in `/opt/kafka`:
 
-    sudo tar -xvf kafka_2.12-1.1.0.tgz -C /opt/Kafka/
+    tar -xvf kafka_2.12-1.1.0.tgz -C /opt/kafka/
 
-The next step is to start Kafka server, you can start it by running kafka-server-start.sh script located at /opt/Kafka/kafka_2.12-1.1.0/bin/ directory.
+### Starting Kafka Server
 
-    sudo  /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.10-0.10.0.1/config/server.properties
+The next step is to start Kafka server, you can start it by running `kafka-server-start.sh` script located at `/opt/kafka/kafka_2.12-1.1.0/bin/` directory.
+
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/kafka/kafka_2.10-0.10.0.1/config/server.properties
 
 You should see the following output, if the server has started successfully:
 
@@ -218,20 +219,20 @@ You should see the following output, if the server has started successfully:
     [2017-07-22 21:43:48,527] INFO [Kafka Server 0], started (kafka.server.KafkaServer)
     [2017-07-22 21:43:48,555] INFO New leader is 0 (kafka.server.ZookeeperLeaderElector$LeaderChangeListener)
 
-Start the Kafka server as a background process:
+If you want to start the Kafka server as a background process, add the `&` in the end:
 
-    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/Kafka/kafka_2.12-1.1.0/config/server.properties &
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/kafka/kafka_2.12-1.1.0/config/server.properties &
 
 You now have a Kafka server running and listening on port 9092.
 
-Testing Kafka Server
-Now, it is time to verify the Kafka server is operating correctly.
+## Testing Kafka Server
+Now it is time to verify if the Kafka server is operating correctly.
 
-## Create a simple topic
+### Create a simple topic
 
 To test Kafka, create a sample topic with name "testing" in Apache Kafka using the following command:
 
-    sudo /opt/Kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
+    sudo /opt/kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
 
 You should see the following output:
 
@@ -239,7 +240,7 @@ You should see the following output:
 
 Now, ask Zookeeper to list available topics on Apache Kafka by running the following command:
 
-    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 
 You should see the following output:
 
@@ -247,16 +248,16 @@ You should see the following output:
 
 Now, publish a sample messages to Apache Kafka topic called testing by using the following producer command:
 
-    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic testing
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic testing
 
 After running above command, enter some messages like "CATRACA topic working!!" press enter, then enter another message like "Where are you?"
 
 Now, use consumer command to check for messages on Apache Kafka Topic called testing by running the following command:
 In another terminal run:
 
-##Terminal consumer
+### Terminal consumer
 
-    sudo /opt/Kafka/kafka_2.12-1.1.0/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
 
 You should see the following output:
 
