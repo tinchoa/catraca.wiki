@@ -317,7 +317,7 @@ To edit file, run
 
     sudo nano /opt/hadoop/etc/hadoop/hadoop-env.sh
 
-And insert the following to update JAVA_HOME variable
+And insert the following to update `JAVA_HOME` variable
 
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
