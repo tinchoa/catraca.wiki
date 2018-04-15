@@ -319,7 +319,7 @@ Configuration file: hadoop-env.sh
 
 If you would like to run as hadoop as root (not recomendable) you will possible have an error message:
 
-###ERROR: Attempting to operate on hdfs namenode as root ERROR: but there is no HDFS_NAMENODE_USER defined. Aborting operation.
+    ERROR: Attempting to operate on hdfs namenode as root ERROR: but there is no HDFS_NAMENODE_USER defined. Aborting operation.
 
 To solve it write these lines in all nodes at  hadoop-env.sh
 
