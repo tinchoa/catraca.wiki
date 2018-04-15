@@ -454,11 +454,11 @@ Execute the hadoop cluster:
 
 Start hdfs daemons
 
-    /opt/hadoop/sbin$ start-dfs.sh
+    /opt/hadoop/sbin/start-dfs.sh
 
 Start MapReduce daemons:
 
-    /opt/hadoop/sbin$ start-yarn.sh
+    /opt/hadoop/sbin/start-yarn.sh
 
 ### APPLY TO ALL NODES (SLAVES AND MASTERS)
 
