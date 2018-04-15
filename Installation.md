@@ -121,13 +121,15 @@ verify in /etc/ssh/sshd_config that ssh keyless is enable
 
     PubkeyAuthentication yes
 
-Check by SSH to all the Slaves and to the Master
+Repeat the previous steps for key-less for all slaves and for the master.   
+
+Check if this process was done correctly by performing SSH to all slave nodes and to the master
 
       ssh slave01
       ssh slave02
+      ssh slave03
       ssh master
 
-Repeat the previous steps for key-less for all slaves and for the master.   
 
 ## JAVA
 Before installing each software is mandatory to install JAVA:
