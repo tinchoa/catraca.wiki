@@ -15,8 +15,8 @@ The topology used in CATRACA is in Figure
 ![Figure 2](https://github.com/tinchoa/catraca/blob/master/images/topology.png)
 
 To access via ssh protocol:
-* Kafka01: 10.10.10.7
-* Kafka02: 10.10.10.3
+* kafka01: 10.10.10.7
+* kafka02: 10.10.10.3
 
 * master: 10.10.10.6
 * slave01: 10.10.10.9
@@ -148,13 +148,13 @@ You should see the following output:
 
 Next, update the metadata of the new repository by running the following command:
 
-`sudo apt-get update`
+sudo apt-get update
 Once you have finished, run the following command to install JDK 8:
 
-`sudo apt-get install oracle-java8-installer -y`
+sudo apt-get install oracle-java8-installer -y
 You can also verify that JDK 8 is installed properly by running the following command:
 
-`sudo java -version`
+sudo java -version
 You should see the output something like this:
 
     java version "1.8.0_66"
