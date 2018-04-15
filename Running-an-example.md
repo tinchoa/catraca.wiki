@@ -4,11 +4,11 @@ Connect Spark Master (`10.10.10.6`):
 
     ssh -i cloud.pem ubuntu@10.10.10.6
 
-upload the dataset to hdfs:
+Upload the dataset to hdfs:
 
     hdfs dfs -put dataset.csv /user/app
 
-from `$SPARK_HOME` (`/opt/spark`)
+From `$SPARK_HOME` (`/opt/spark`)
 
     bin/spark-submit --master spark://master:7077 <python script>  hdfs://master:9000/user/app/dataset.csv
 
@@ -18,7 +18,7 @@ This example could be also executed in pyspark shell
 
     pyspark --master spark://master:7077
 
-in this interactive shell, we need to copy and paste the code, we suggest the use of `%cpaste` to paste without any indentation.
+In this interactive shell, we need to copy and paste the code, we suggest the use of `%cpaste` to paste without any indentation.
 
 The results will be displayed on the screen:
 
@@ -30,26 +30,29 @@ The results will be displayed on the screen:
     F1 Score = 0.990038032436
 
 In addition, results are stored in hdfs as following:
+
     hdfs://master:9000/user/app/Results_<inputfile>
 
-that can be retrieved:
+That can be retrieved with:
 
     hdfs dfs -getmerge hdfs://master:9000/user/app/Results_<inputfile> /tmp/Results.txt
 
 # Online Classification + Visualization
 
-in the virtual machine, we would like to capture the packets execute:
+In the virtual machine, we would like to capture the packets execute:
 
     python read_network.py <kafka topic> <kafka-server>
+
+Where
 
 * \<kafka server\>: 10.10.10.3
 * \<kafka topic\>: spark
 
-connect Spark Master:
+Connect to the Spark Master:
 
     ssh -i cloud-martin.pem ubuntu@10.10.10.6
 
-from $SPARK_HOME 
+From `$SPARK_HOME` (`/opt/spark`)
 
     spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka server> <kafka topic>
 
@@ -66,7 +69,7 @@ to visualize the data access the [Kibana Dashboard](http://10.240.180.30:5601/ap
 
 ![dashboard example](https://github.com/tinchoa/catraca/blob/master/images/screen.png)
 
-to consume logs from and IDS (Suricata) run:
+To consume logs from and IDS (Suricata) run:
     /usr/share/logstash/bin/logstash -f /etc/logstash/kafka.conf
 
  [[kafka.conf|https://github.com/tinchoa/catraca/blob/master/capture-module/logstash/kafka.conf]], this will automatically read the folder defined in the path and produce messages for kafka.
