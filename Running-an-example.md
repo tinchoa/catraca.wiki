@@ -10,9 +10,9 @@ upload the dataset to hdfs:
 
 from `$SPARK_HOME` (`/opt/spark`)
 
-    bin/spark-submit --master spark://master:7077 new-offline.py  hdfs://master:9000/user/app/dataset.csv
+    bin/spark-submit --master spark://master:7077 <python script>  hdfs://master:9000/user/app/dataset.csv
 
-* python script:  [[new-offline.py|https://github.com/tinchoa/catraca/blob/master/processing-layer/new-offline.py]] 
+* <python script>:  [[new-offline.py|https://github.com/tinchoa/catraca/blob/master/processing-layer/new-offline.py]] 
 
 This example could be also executed in pyspark shell
 
@@ -22,12 +22,12 @@ in this interactive shell, we need to copy and paste the code, we suggest the us
 
 The results will be displayed on the screen:
 
-> Summary Stats
-> Accuracy = 0.990038032436
-> Test Error = 0.00996196756424
-> Precision = 0.990038032436
-> Recall = 0.990038032436
-> F1 Score = 0.990038032436
+    Summary Stats
+    Accuracy = 0.990038032436
+    Test Error = 0.00996196756424
+    Precision = 0.990038032436
+    Recall = 0.990038032436
+    F1 Score = 0.990038032436
 
 In addition, results are stored in hdfs as following:
     hdfs://master:9000/user/app/Results_<inputfile>
