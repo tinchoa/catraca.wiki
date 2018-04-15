@@ -409,10 +409,11 @@ Paste these lines into `<configuration>` tag
         <value>yarn</value>
     </property>
 
+### APPLY ONLY TO THE MASTER NODE
 
-### Update masters
+Update the directory of master node of Hadoop cluster.
 
-To edit file, fire the below given command
+To edit file, run the below given command
 
     sudo nano /opt/hadoop/etc/hadoop/masters
 
@@ -420,7 +421,11 @@ Add name of master nodes
 
     master
 
-### Update slaves
+Create `namenode` dir
+
+    mkdir -p /opt/hadoop_tmp/hdfs/namenode
+
+### APPLY ONLY TO THE SLAVES NODES
 
 Update the directory of slave nodes of Hadoop cluster.
 
@@ -434,11 +439,7 @@ Add name of slave nodes
     slave02
     slave03
 
-### APPLY ONLY TO THE MASTER NODE
-
-    mkdir -p /opt/hadoop_tmp/hdfs/namenode
-
-### APPLY ONLY TO THE SLAVES NODES
+Create datanode dir
 
     mkdir -p /opt/hadoop_tmp/hdfs/datanode
 
@@ -506,41 +507,46 @@ Ports:
 
 Spark is used in CATRACA as the main core for processing. To ingest data coming from kafka, analyze and classify the data and then to visualize it in the Visualization layer.
 
-install scala in all machines:
+Install scala in all machines:
 
-    `sudo apt-get install scala`
+    sudo apt-get install scala
 
-download spark
+Download and install spark
 
-`wget https://archive.apache.org/dist/spark/spark-2.1.0/spark-2.1.0-bin-hadoop2.7.tgz`
-
+    wget https://archive.apache.org/dist/spark/spark-2.1.0/spark-2.1.0-bin-hadoop2.7.tgz
     mkdir /opt/spark
+    tar xzf spark-2.1.0-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1
 
-`tar xzf spark-2.1.0-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1` 
-
-Now edit .bashrc file located in user’s home directory and add following environment variables:
+Now edit `.bashrc` file located in user’s home directory
 
     nano ~/.bashrc 
+
+And and add following environment variables:
+
     export SPARK_HOME=/opt/spark
     export PATH=$PATH:$SPARK_HOME/bin
     export PYSPARK_DRIVER_PYTHON=ipython
 
 
-close the ~/.bashrc file (ctrl + x )
+Close the `~/.bashrc` file with `ctrl + x` and `Y`
 
-    #update ~/.bashrc
+Load the new environment variables.
+
     source ~/.bashrc 
  
-Now edit configuration file spark-env.sh (in $SPARK_HOME/conf/) and set following parameters:
+Now edit configuration file `spark-env.sh` in `$SPARK_HOME/conf/`
 
-    cp spark-env.sh.template spark-env.sh
+    cp $SPARK_HOME/conf/spark-env.sh.template $SPARK_HOME/conf/spark-env.sh
     nano $SPARK_HOME/conf/spark-env.sh
+
+And insert the following parameters
+
     export JAVA_HOME=/usr/lib/jvm/java-8-oracle
     export SPARK_WORKER_CORES=8
 
 Create configuration file slaves (in $SPARK_HOME/conf/) and add following entries:
     
-    nano /$SPARK_HOME/conf/slaves
+    nano $SPARK_HOME/conf/slaves
     slave01
     slave02
     slave03
@@ -559,25 +565,23 @@ add the following lines
     spark.eventLog.enabled           true
     spark.eventLog.dir               /tmp/
     spark.serializer                 org.apache.spark.serializer.KryoSerializer
-    spark.driver.memory              5g
+    spark.driver.memory              **5g**
     spark.executor.extraJavaOptions  -XX:+PrintGCDetails -Dkey=value -Dnumbers="on$
 
 NOTE: the  spark.driver.memory   must be adjusted according to the slaves machine, the MINIMUM configuration is 512m.
 
-create the spark-events folder in the master
+Create the spark-events folder in the master
+
     mkdir /tmp/spark-events 
 
-
-Add dependencies.
-Access to path $SPARK_HOME (/opt/spark)
-download the following packages in all nodes:
+To add dependencies, go to path `$SPARK_HOME` (/opt/spark) and download the following packages in **all nodes**:
 
     wget http://central.maven.org/maven2/org/apache/spark/spark-streaming-kafka-0-8-assembly_2.11/2.1.1/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
     wget http://central.maven.org/maven2/org/elasticsearch/elasticsearch-spark-20_2.10/5.5.1/elasticsearch-spark-20_2.10-5.5.1.jar
 
+On the master node start the cluster:
 
-on the master node start the cluster:
-    /opt/spark/sbin/start-all.sh
+    $SPARK_HOME/sbin/start-all.sh
  
 Ports:
 
@@ -607,7 +611,7 @@ Once the installation is completed, open the elasticsearch.yml file and restrict
     network.host: 0.0.0.0
     http.port: 9200
 
-in /etc/elaticsearch/jvm.options memory must be configured according with the machine, MINiMUM is 512m.
+in `/etc/elaticsearch/jvm.options` memory must be configured according with the machine, MINIMUM is 512m.
 
 Start the Elasticsearch service and set it to automatically start on boot:
 
@@ -621,7 +625,7 @@ Same as Elasticsearch, we will install Kibana using the package manager from the
 
     sudo apt-get install kibana
 
-Once the installation is completed, open the kibana.yml file and restrict the remote access to the Kibana instance:
+Once the installation is completed, open the `kibana.yml` file and restrict the remote access to the Kibana instance:
 
     sudo nano /etc/kibana/kibana.yml
     server.host: 0.0.0.0
@@ -635,16 +639,15 @@ Start the Elasticsearch service and set it to start automatically on boot:
 open kibana on localhost on port 5601
 and click over the devtool section: ![]()
 
-
   <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="20%" width="20%"  >
 
-Configure the "index patter" as 'spark' (without quotation marks).
+Configure the "index patter" as `spark`.
 
-create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose 'spark' (without quotation marks).
+Create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose 'spark' (without quotation marks).
 
-go to devtools and paste the mapping content in the console, the press play (green bottom top right) 
+Go to devtools and paste the mapping content in the console, the press play (green bottom top right) .
 
-the output should be like:
+The output should be like:
    
     {
     "acknowledged": true,
