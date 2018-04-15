@@ -204,7 +204,7 @@ Extract the downloaded archive using tar command in `/opt/kafka`:
 
     tar -xvf kafka_2.12-1.1.0.tgz -C /opt/kafka/
 
-### Starting Kafka Server
+## Starting Kafka Server
 
 The next step is to start Kafka server, you can start it by running `kafka-server-start.sh` script located at `/opt/kafka/kafka_2.12-1.1.0/bin/` directory.
 
@@ -236,7 +236,7 @@ To test Kafka, create a sample topic with name "testing" in Apache Kafka using t
 
 You should see the following output:
 
-   Created topic "testing".
+    Created topic "testing".
 
 Now, ask Zookeeper to list available topics on Apache Kafka by running the following command:
 
@@ -275,25 +275,22 @@ In CATRACA, we use [Apache Hadoop](http://hadoop.apache.org) for distributing st
 
 First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or latest version source from Apache download Mirrors. 
 
-APPLY IN ALL NODES (SLAVES AND MASTERS)
+### APPLY TO ALL NODES (SLAVES AND MASTERS)
 
     wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.5/hadoop-2.7.5.tar.gz
 
-
-
-    ## Locate to hadoop installation parent dir
+Locate to hadoop installation parent dir
     mkdir -p /opt/hadoop
 
-    ## Extract Hadoop source
+Extract Hadoop source
     tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
 
   
 
-    ## User profile: 
+User profile: 
     sudo nano ~/.bashrc
 
-    ## Update user configuration file by appending the 
-    ## following environment variables at the end of this file.
+Update user configuration file by appending the following environment variables at the end of this file.
 
     # -- HADOOP ENVIRONMENT VARIABLES START -- #
     export JAVA_HOME=/usr/lib/jvm/java-8-oracle
@@ -307,14 +304,18 @@ APPLY IN ALL NODES (SLAVES AND MASTERS)
     export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
     export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
     # -- HADOOP ENVIRONMENT VARIABLES END -- #
-    
+
+Load the new environment variables.
+
     source ~/.bashrc
 
-Configuration file: hadoop-env.sh
 
-    ## To edit file, fire the below given command
+### Configuration file: `hadoop-env.sh`
+
+To edit file, run 
     sudo nano /opt/hadoop/etc/hadoop/hadoop-env.sh
 
+And insert the following
     ## Update JAVA_HOME variable,
     JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
@@ -322,7 +323,7 @@ If you would like to run as hadoop as root (not recomendable) you will possible 
 
     ERROR: Attempting to operate on hdfs namenode as root ERROR: but there is no HDFS_NAMENODE_USER defined. Aborting operation.
 
-To solve it write these lines in all nodes at  hadoop-env.sh
+To solve it write these lines in all nodes at `hadoop-env.sh`
 
     export YARN_RESOURCEMANAGER_USER=root
     export YARN_NODEMANAGER_USER=root
@@ -330,23 +331,23 @@ To solve it write these lines in all nodes at  hadoop-env.sh
     export HDFS_DATANODE_USER=root
     export HDFS_JOURNALNODE_USER=root
 
-Configuration file: core-site.xml
+### Configuration file: `core-site.xml`
 
-    ## To edit file, enter the following command
+To edit file, enter the following command
     sudo nano /opt/hadoop/etc/hadoop/core-site.xml
 
-    ## Paste these lines into <configuration> tag
+Paste these lines into `<configuration>` tag
     <property>
     <name>fs.default.name</name>
     <value>hdfs://master:9000</value>
     </property>
 
-Configuration file: hdfs-site.xml
+### Configuration file: `hdfs-site.xml`
 
-    ## To edit file, enter the following command
+To edit file, enter the following command
     sudo nano /opt/hadoop/etc/hadoop/hdfs-site.xml
 
-    ## Paste these lines into <configuration> tag
+Paste these lines into `<configuration>` tag
     <property>
           <name>dfs.replication</name>
           <value>3</value>
@@ -360,12 +361,12 @@ Configuration file: hdfs-site.xml
           <value>file:/opt/hadoop_tmp/hdfs/datanode</value>
      </property>
 
-Configuration file: yarn-site.xml
+### Configuration file: `yarn-site.xml`
 
-    ## To edit file, enter the following command
+To edit file, enter the following command
     sudo nano /opt/hadoop/etc/hadoop/yarn-site.xml
 
-    ## Paste/Update these lines into <configuration> tag
+Paste/Update these lines into `<configuration>` tag
     <property>
         <name>yarn.resourcemanager.resource-tracker.address</name>
 	<value>master:8025</value>
@@ -379,15 +380,15 @@ Configuration file: yarn-site.xml
         <value>master:8050</value>
     </property>
 
-Configuration file: mapred-site.xml
+### Configuration file: `mapred-site.xml`
 
-    ## Copy template of mapred-site.xml.template file
+Copy template of `mapred-site.xml.template` file
     cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
 
-    ## To edit file, fire the below given command
+To edit file, fire the below given command
     sudo nano /opt/hadoop/etc/hadoop/mapred-site.xml
 
-    ## Paste these lines into <configuration> tag
+Paste these lines into `<configuration>` tag
     <property>
         <name>mapreduce.job.tracker</name>
         <value>master:5431</value>
@@ -398,40 +399,41 @@ Configuration file: mapred-site.xml
     </property>
 
 
-Update masters
+### Update masters
 
-    ## To edit file, fire the below given command
+To edit file, fire the below given command
     sudo nano /opt/hadoop/etc/hadoop/masters
 
-    ## Add name of master nodes
+Add name of master nodes
     master
 
-Update slaves
+### Update slaves
 
-    ## Update the directory of slave nodes of Hadoop cluster
-    ## To edit file, fire the below given command
+Update the directory of slave nodes of Hadoop cluster.
+
+To edit file, run
     sudo nano /opt/hadoop/etc/hadoop/slaves
 
-    ## Add name of slave nodes
+Add name of slave nodes
     slave01
     slave02
     slave03
 
-APPLY ONLY IN THE MASTER NODE
+### APPLY ONLY TO THE MASTER NODE
 
-    sudo mkdir -p /opt/hadoop_tmp/hdfs/namenode
+    mkdir -p /opt/hadoop_tmp/hdfs/namenode
 
-APPLY ONLY IN THE SLAVES NODES
+### APPLY ONLY TO THE SLAVES NODES
 
-    sudo mkdir -p /opt/hadoop_tmp/hdfs/datanode
+    mkdir -p /opt/hadoop_tmp/hdfs/datanode
 
-APPLY IN ALL NODES (SLAVES AND MASTERS)
+### APPLY TO ALL NODES (SLAVES AND MASTERS)
 
 Format Namenode
 
     hdfs namenode -format
 
-APPLY ONLY IN THE MASTER NODE
+### APPLY ONLY TO THE MASTER NODE
 
 Execute the hadoop cluster:
 
@@ -443,24 +445,24 @@ Start MapReduce daemons:
 
     /opt/hadoop/sbin$ start-yarn.sh
 
-APPLY IN ALL NODES (SLAVES AND MASTERS)
+### APPLY TO ALL NODES (SLAVES AND MASTERS)
 
 Verify Hadoop daemons:
 
     jps
 
-    # Output for Master node
+Output for Master node
     3344 JpS
     2233 SecondaryNameNode
     2908 ResourceManager
     2544 NameNode
 
-    ## Output for Slave nodes
+Output for Slave nodes
     3344 JpS
     2233 NodeManager
     2544 DataNode
 
-APPLY ONLY IN THE MASTER NODE
+### APPLY ONLY TO THE MASTER NODE
 
 Create a folder in hadoop file system
 
@@ -474,7 +476,7 @@ Upload a file to the new created path:
     hdfs dfs -ls /user/app/
 
 
-for more HDFS commands follow the [hdfs web site](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html)
+For more HDFS commands follow the [hdfs web site](https://hadoop.apache.org/docs/r2.4.1/hadoop-project-dist/hadoop-common/FileSystemShell.html)
 
 Ports:
 
