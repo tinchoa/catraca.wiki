@@ -47,7 +47,7 @@ for all nodes, we suggest to edit the `/etc/hosts` and modify the file as follow
     10.10.10.15 elastic1   
     10.10.10.10 kibana
 
-verify that all nodes has its own hostname correct, e.g. the master node hostname MUST be 'master'. To change the name run:
+verify that all nodes has its own hostname correct, e.g. the master node hostname MUST be `master`. To change the name run:
     
     sudo hostname  master
 
@@ -644,7 +644,7 @@ and click over the devtool section: ![]()
 
 Configure the "index patter" as `spark`.
 
-Create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose 'spark' (without quotation marks).
+Create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose `spark`.
 
 Go to devtools and paste the mapping content in the console, the press play (green bottom top right) .
 
