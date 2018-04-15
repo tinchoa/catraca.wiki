@@ -7,4 +7,7 @@ The CATRACA Wiki has three main sections.
 * [Running an Example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
 
 
+***
+
+
 Visit the [CATRACA Website](https://www.gta.ufrj.br/catraca) for more information.
