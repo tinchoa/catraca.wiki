@@ -14,7 +14,7 @@ Logstash version 5.5.2 [download](https://www.elastic.co/fr/downloads/logstash)
 The topology used in CATRACA is in Figure
 ![Figure 2](https://github.com/tinchoa/catraca/blob/master/images/topology.png)
 
-In this tutorial, all servers are in the same network `10.10.10.0/24` for simplicity with the following IP
+This tutorial presumes that all servers are in the same network `10.10.10.0/24` with the following IP.
 
 * kafka01: 10.10.10.7
 * kafka02: 10.10.10.3
@@ -27,8 +27,6 @@ In this tutorial, all servers are in the same network `10.10.10.0/24` for simpli
 
 * elastic01: 10.10.10.15
 * kibana01: 10.10.10.10
-
-
 
 
 # Basic installation (for ALL servers)
