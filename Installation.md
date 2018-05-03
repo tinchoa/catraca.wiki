@@ -44,8 +44,8 @@ for all nodes, we suggest to edit the `/etc/hosts` and modify the file as follow
     10.10.10.11 slave03
     10.10.10.7 kafka01
     10.10.10.3 kafka02
-    10.10.10.15 elastic1   
-    10.10.10.10 kibana
+    10.10.10.15 elastic01   
+    10.10.10.10 kibana01
 
 verify that all nodes has its own hostname correct, e.g. the master node hostname MUST be `master`. To change the name run:
     
@@ -199,7 +199,6 @@ Download Apache Kafka packet:
 Next, create a directory for Kafka installation:
 
     mkdir /opt/kafka
-    cd /opt/kafka
 
 Extract the downloaded archive using tar command in `/opt/kafka`:
 
@@ -209,7 +208,7 @@ Extract the downloaded archive using tar command in `/opt/kafka`:
 
 The next step is to start Kafka server, you can start it by running `kafka-server-start.sh` script located at `/opt/kafka/kafka_2.12-1.1.0/bin/` directory.
 
-    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/kafka/kafka_2.10-0.10.0.1/config/server.properties
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-server-start.sh /opt/kafka/kafka_2.12-1.1.0/config/server.properties
 
 You should see the following output, if the server has started successfully:
 
@@ -233,7 +232,7 @@ Now it is time to verify if the Kafka server is operating correctly.
 
 To test Kafka, create a sample topic with name "testing" in Apache Kafka using the following command:
 
-    sudo /opt/kafka/kafka_2.10-0.10.0.1/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
 
 You should see the following output:
 
