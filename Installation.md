@@ -614,6 +614,9 @@ Once the installation is completed, open the elasticsearch.yml file and restrict
 
 **NOTE**: in `/etc/elaticsearch/jvm.options` memory must be configured according with the machine, MINIMUM is `512m`.
 
+    -Xms512m
+    -Xmx512m
+
 Start the Elasticsearch service and set it to automatically start on boot:
 
     sudo systemctl restart elasticsearch
