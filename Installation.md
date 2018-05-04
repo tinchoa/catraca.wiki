@@ -632,6 +632,8 @@ Once the installation is completed, open the `kibana.yml` file and restrict the 
 
     sudo nano /etc/kibana/kibana.yml
     server.host: 0.0.0.0
+    elasticsearch.url: "http://10.10.10.15:9200"
+    
 
 Start the Elasticsearch service and set it to start automatically on boot:
 
@@ -644,9 +646,7 @@ and click over the devtool section: ![]()
 
   <img src="https://github.com/tinchoa/catraca/blob/master/images/devtool.png" height="20%" width="20%"  >
 
-Configure the "index patter" as `spark`.
-
-Create e new index using the [mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose `spark`.
+Create e new index using [this mapping](https://github.com/tinchoa/catraca/blob/master/visualization-layer/mapping-elastic-search).  If the index is asked during the importation choose `spark`.
 
 Go to devtools and paste the mapping content in the console, the press play (green bottom top right) .
 
@@ -658,7 +658,9 @@ The output should be like:
     "index": "spark"
     }
 
-In order to load the CATRACA dashboard, in Kibana go to Management, then saved object and import.
+Then, go to the Management > Index Patter  and set a new index patter as `spark`.
+
+In order to load the CATRACA dashboard, in Kibana go to Management > Saved Objects and import.
 Import the [CATRACA Dashboard](https://github.com/tinchoa/catraca/blob/master/visualization-layer/dashboard.json) and refresh the page.
 
 
