@@ -64,7 +64,7 @@ From `$SPARK_HOME` (`/opt/spark`)
 * \<package elasticSearch\>: TargetHolding:pyspark-elastic:0.4.2
 * \<connector elastic search\>: /opt/spark/jars/elasticsearch-spark-20_2.10-5.5.1.jar
 * \<connector kafka\>: /opt/spark/jars/spark-streaming-kafka-0-8-assembly_2.11-2.1.1.jar
-* \<python code\>:  [[detection-with-elastic.py|https://github.com/tinchoa/catraca/blob/master/processing-module/detection-with-elastic.py]] 
+* \<python code\>:  [[detection-with-elastic.py|https://github.com/tinchoa/catraca/blob/master/processing-layer/detection-with-elastic.py]] 
 * \<kafka server\>: kafka01:2181
 * \<kafka topic\>: spark
 
