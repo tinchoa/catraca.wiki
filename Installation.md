@@ -54,7 +54,7 @@ verify that all nodes has its own hostname correct, e.g. the master node hostnam
 Requirements:
 
     sudo apt-get install python-setuptools python-dev build-essential python-pip
-    sudo pip install numpy sklearn scipy
+    sudo pip install numpy sklearn scipy geoip2
 
 
 verify that all requeriments where installed with:
