@@ -21,3 +21,5 @@
 
 
 * [Running an example](https://github.com/tinchoa/catraca/wiki/Running-an-example)
+
+* [Possible Errors](https://github.com/tinchoa/catraca/wiki/Possible-errors)
