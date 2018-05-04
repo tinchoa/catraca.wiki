@@ -52,6 +52,11 @@ Connect to the Spark Master:
 
     ssh -i cloud-martin.pem ubuntu@10.10.10.6
 
+upload the features description [file](https://github.com/tinchoa/catraca/blob/master/processing-layer/features-des.txt) to HDFS:
+
+     hdfs dfs -put features-des.txt /user/app
+
+
 From `$SPARK_HOME` (`/opt/spark`)
 
     spark-submit --master spark://master:7077 --packages <package elasticSearch> --jars <connector elastic search>,<connector kakfa> <python code> hdfs://master:9000/user/app/dataset <kafka server> <kafka topic>
