@@ -51,10 +51,10 @@ verify that all nodes has its own hostname correct, e.g. the master node hostnam
     
     sudo hostname  master
 
-Requirements:
+Requirements (install in **ALL** nodes):
 
     sudo apt-get install python-setuptools python-dev build-essential python-pip
-    sudo pip install numpy sklearn scipy geoip2
+    sudo pip install numpy sklearn scipy python-geoip python-geoip-geolite2
 
 
 verify that all requeriments where installed with:
