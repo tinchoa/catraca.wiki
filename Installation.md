@@ -232,7 +232,7 @@ Now it is time to verify if the Kafka server is operating correctly.
 
 To test Kafka, create a sample topic with name "testing" in Apache Kafka using the following command:
 
-    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1  --partitions 1 --topic testing
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic testing
 
 You should see the following output:
 
@@ -240,7 +240,7 @@ You should see the following output:
 
 Now, ask Zookeeper to list available topics on Apache Kafka by running the following command:
 
-    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-topics.sh --list --bootstrap-server localhost:9092
 
 You should see the following output:
 
@@ -257,7 +257,7 @@ In another terminal run:
 
 ### Terminal consumer
 
-    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic testing --from-beginning
+    sudo /opt/kafka/kafka_2.12-1.1.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic testing --from-beginning
 
 You should see the following output:
 
