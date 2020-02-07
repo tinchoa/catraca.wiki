@@ -263,7 +263,7 @@ First you need to download Apache Hadoop 2.6.0 (i.e. hadoop-2.6.0.tar.gz)or late
 
 ### APPLY TO ALL NODES (SLAVES AND MASTERS)
 
-    wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-2.7.5/hadoop-2.7.5.tar.gz
+    wget http://mirror.nbtelecom.com.br/apache/hadoop/common/hadoop-3.1.2/hadoop-3.2.1.tar.gz
 
 Create the hadoop installation parent dir
 
@@ -271,7 +271,7 @@ Create the hadoop installation parent dir
 
 Extract Hadoop source
 
-    tar -xzvf hadoop-2.7.5.tar.gz -C /opt/hadoop/ --strip-components=1
+    tar -xzvf hadoop-3.2.1.tar.gz -C /opt/hadoop/ --strip-components=1
 
 User profile: 
 
@@ -480,7 +480,7 @@ For more HDFS commands follow the [hdfs web site](https://hadoop.apache.org/docs
 
 Ports:
 
-* For NameNode – http://master:50070
+* For HDFS web console – http://master:9870
 * For ResourceManager – http://master:8088
 
 [Source](http://pingax.com/install-apache-hadoop-ubuntu-cluster-setup/)
