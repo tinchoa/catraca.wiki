@@ -376,10 +376,6 @@ Paste/Update these lines into `<configuration>` tag
 
 ### Configuration file: `mapred-site.xml`
 
-Copy template of `mapred-site.xml.template` file
-
-    cp /opt/hadoop/etc/hadoop/mapred-site.xml.template  /opt/hadoop/etc/hadoop/mapred-site.xml
-
 To edit file, fire the below given command
 
     sudo nano /opt/hadoop/etc/hadoop/mapred-site.xml
