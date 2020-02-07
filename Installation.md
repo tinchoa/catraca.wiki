@@ -129,21 +129,6 @@ Check if this process was done correctly by performing SSH to all slave nodes an
 
 
 ## JAVA
-Before installing each software is mandatory to install JAVA:
-
-    sudo add-apt-repository -y ppa:webupd8team/java
-
-You should see the following output:
-
-    gpg: keyring `/tmp/tmpkjrm4mnm/secring.gpg' created
-    gpg: keyring `/tmp/tmpkjrm4mnm/pubring.gpg' created
-    gpg: requesting key EEA14886 from hkp server keyserver.ubuntu.com
-    gpg: /tmp/tmpkjrm4mnm/trustdb.gpg: trustdb created
-    gpg: key EEA14886: public key "Launchpad VLC" imported
-    gpg: no ultimately trusted keys found
-    gpg: Total number processed: 1
-    gpg:               imported: 1  (RSA: 1)
-    OK
 
 Next, update the metadata of the new repository by running the following command:
 
@@ -151,7 +136,8 @@ Next, update the metadata of the new repository by running the following command
 
 Once you have finished, run the following command to install JDK 8:
 
-    sudo apt-get install oracle-java8-installer -y
+    sudo apt-get install openjdk-8-jdk
+
 
 You can also verify that JDK 8 is installed properly by running the following command:
 
