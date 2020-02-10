@@ -525,6 +525,9 @@ And insert the following parameters
 
     export JAVA_HOME=/usr/lib/jvm/java-8-oracle
     export SPARK_WORKER_CORES=8
+    export IPYTHON=1
+    export PYSPARK_PYTHON=/usr/bin/python3
+    export PYSPARK_DRIVER_PYTHON=ipython3
 
 Create configuration file slaves (in $SPARK_HOME/conf/) and add following entries:
     
